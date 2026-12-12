@@ -3,18 +3,26 @@ var EMAIL_BOUTIQUE = "bouzegzalilou213@gmail.com";
 
 var produits = [
   {
-    nom: "T-shirt noir",
-    prix: 1800,
-    photo: "photos/tshirt-noir.jpg"
+    nom: "Robe longue élégante noire",
+    marque: "Marque italienne",
+    prix: 6500,
+    ancienPrix: 8500,
+    photos: ["photos/robe1-a.jpg", "photos/robe1-b.jpg"],
+    tailles: ["S", "M", "L", "XL"]
   },
   {
-    nom: "Jean bleu",
-    prix: 3500,
-    photo: "photos/jean-bleu.jpg"
+    nom: "Pull en laine beige",
+    marque: "Marque italienne",
+    prix: 4200,
+    ancienPrix: 5500,
+    photos: ["photos/pull1-a.jpg", "photos/pull1-b.jpg"],
+    tailles: ["S", "M", "L"]
   },
   {
-    nom: "Veste d'hiver",
-    prix: 7000,
-    photo: "photos/veste.jpg"
+    nom: "Manteau long camel",
+    marque: "Marque italienne",
+    prix: 12000,
+    photos: ["photos/manteau1-a.jpg"],
+    tailles: ["M", "L", "XL"]
   }
 ];
