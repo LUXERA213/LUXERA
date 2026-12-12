@@ -2,10 +2,89 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Mon site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Boutique</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Bienvenue sur mon site</h1>
-  <p>Ma première page web !</p>
+  <header>
+    <h1>Ma Boutique</h1>
+    <p>Vêtements – Livraison partout en Algérie – Paiement à la livraison</p>
+  </header>
+
+  <main>
+    <div id="liste-produits" class="grille"></div>
+  </main>
+
+  <div id="fenetre" class="fenetre cachee">
+    <div class="formulaire">
+      <button id="fermer" class="fermer">×</button>
+      <h2>Commander</h2>
+      <p id="produit-choisi"></p>
+      <input type="text" id="nom" placeholder="Votre nom complet">
+      <input type="tel" id="telephone" placeholder="Votre numéro de téléphone">
+      <input type="text" id="wilaya" placeholder="Votre wilaya">
+      <input type="text" id="adresse" placeholder="Votre adresse complète">
+      <input type="text" id="taille" placeholder="Taille souhaitée (S, M, L...)">
+      <button id="envoyer-whatsapp" class="btn vert">Commander par WhatsApp</button>
+      <button id="envoyer-email" class="btn bleu">Commander par email</button>
+    </div>
+  </div>
+
+  <script src="produits.js"></script>
+  <script>
+    var produitActuel = null;
+
+    function afficherProduits() {
+      var zone = document.getElementById('liste-produits');
+      zone.innerHTML = '';
+      produits.forEach(function (p, i) {
+        var carte = document.createElement('div');
+        carte.className = 'carte';
+        carte.innerHTML =
+          '<img src="' + p.photo + '" alt="' + p.nom + '">' +
+          '<h3>' + p.nom + '</h3>' +
+          '<p class="prix">' + p.prix + ' DA</p>' +
+          '<button class="btn" onclick="ouvrir(' + i + ')">Acheter</button>';
+        zone.appendChild(carte);
+      });
+    }
+
+    function ouvrir(i) {
+      produitActuel = produits[i];
+      document.getElementById('produit-choisi').textContent =
+        produitActuel.nom + ' – ' + produitActuel.prix + ' DA';
+      document.getElementById('fenetre').classList.remove('cachee');
+    }
+
+    document.getElementById('fermer').onclick = function () {
+      document.getElementById('fenetre').classList.add('cachee');
+    };
+
+    function construireMessage() {
+      return 'Nouvelle commande' +
+        '\nArticle : ' + produitActuel.nom +
+        '\nPrix : ' + produitActuel.prix + ' DA' +
+        '\nTaille : ' + document.getElementById('taille').value +
+        '\nNom : ' + document.getElementById('nom').value +
+        '\nTéléphone : ' + document.getElementById('telephone').value +
+        '\nWilaya : ' + document.getElementById('wilaya').value +
+        '\nAdresse : ' + document.getElementById('adresse').value +
+        '\nPaiement à la livraison';
+    }
+
+    document.getElementById('envoyer-whatsapp').onclick = function () {
+      var texte = encodeURIComponent(construireMessage());
+      window.open('https://wa.me/' + NUMERO_WHATSAPP + '?text=' + texte, '_blank');
+    };
+
+    document.getElementById('envoyer-email').onclick = function () {
+      var sujet = encodeURIComponent('Nouvelle commande : ' + produitActuel.nom);
+      var corps = encodeURIComponent(construireMessage());
+      window.location.href = 'mailto:' + EMAIL_BOUTIQUE + '?subject=' + sujet + '&body=' + corps;
+    };
+
+    afficherProduits();
+  </script>
 </body>
 </html>
