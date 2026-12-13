@@ -877,3 +877,4 @@ renderFiltersAndProducts()
 renderBadge()
 renderCart()
 observeReveals()
+
