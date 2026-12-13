@@ -1,5 +1,4 @@
-var NUMERO_WHATSAPP = "213551540373";
-var EMAIL_BOUTIQUE = "bouzegzalilou213@gmail.com";
+var CLE_COMMANDES = "COLLE_TA_CLE_ICI";
 
 var produits = [
   {
