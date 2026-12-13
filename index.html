@@ -1,324 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bella Moda</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="bandeau">Livraison dans les 58 wilayas – Paiement à la livraison</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bella Mode — vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie. Paiement à la livraison. Commandez facilement sur WhatsApp."
+    />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Bella Mode — Vêtements & élégance algérienne</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+         ICÔNES (réutilisées partout grâce à <use href="#...">)
+         ============================================================ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path d="M6 8h12l1 12H5L6 8Z" />
+        <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+        <circle cx="7" cy="18" r="1.6" />
+        <circle cx="17" cy="18" r="1.6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 0 1 13.6-5.6L20 8" />
+        <path d="M20 4v4h-4" />
+        <path d="M20 13a8 8 0 0 1-13.6 5.6L4 16" />
+        <path d="M4 20v-4h4" />
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24">
+        <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14 14 0 0 0 5.4 4.8c.8.3 1.4.5 1.8.6a4.4 4.4 0 0 0 2-.1 3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4ZM12 21a9 9 0 0 1-4.6-1.3L3 21l1.3-4.3A9 9 0 1 1 12 21Z" />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="4.5" />
+        <circle cx="12" cy="12" r="3.4" />
+        <circle cx="16.6" cy="7.4" r="0.9" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z" />
+      </symbol>
+    </svg>
 
-  <header>
-    <h1>Bella Moda</h1>
-    <button id="btn-panier" class="icone-panier">Panier <span id="compteur">0</span></button>
-  </header>
-
-  <section class="accroche">
-    <h2>La mode italienne pour la femme algérienne</h2>
-    <p>Marques italiennes, qualité garantie</p>
-  </section>
-
-  <main>
-    <div id="liste-produits" class="grille"></div>
-  </main>
-
-  <!-- Page produit -->
-  <div id="fenetre-produit" class="fenetre cachee">
-    <div class="boite grande">
-      <button class="fermer" data-ferme="fenetre-produit">×</button>
-      <div class="detail">
-        <div class="zone-photo">
-          <img id="grande-photo" src="" alt="">
-          <p class="astuce">Clique sur la photo pour zoomer</p>
-          <div id="miniatures" class="miniatures"></div>
-        </div>
-        <div class="infos">
-          <p id="detail-marque" class="marque"></p>
-          <h2 id="detail-nom"></h2>
-          <p id="detail-prix" class="prix"></p>
-          <p class="etiquette">Choisis ta taille</p>
-          <div id="tailles" class="tailles"></div>
-          <button id="ajouter-panier" class="btn">Ajouter au panier</button>
-          <p class="etiquette">Pour commander, remplis le formulaire</p>
-          <div id="form-produit"></div>
-          <div class="resume">
-            <p class="ligne"><span id="resume-article"></span><span id="resume-prix"></span></p>
-            <p class="ligne"><span>Livraison</span><span>confirmée par téléphone</span></p>
-            <p class="ligne gras"><span>Total</span><span id="resume-total"></span></p>
-          </div>
-          <div class="achat">
-            <div class="qte">
-              <button id="moins">−</button>
-              <span id="quantite">1</span>
-              <button id="plus">+</button>
-            </div>
-            <button id="acheter-maintenant" class="btn rouge">Acheter maintenant <span id="bouton-prix"></span></button>
-          </div>
-          <p class="cod">Paiement à la livraison</p>
-          <p id="erreur-produit" class="erreur"></p>
+    <div class="site">
+      <!-- ======================== BANDEAU ======================== -->
+      <div class="announcement">
+        <div class="container announcement-inner">
+          <span>Livraison dans les 58 wilayas</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Paiement à la livraison</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Échange sous 7 jours</span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Zoom photo -->
-  <div id="zoom" class="fenetre cachee zoom">
-    <img id="photo-zoom" src="" alt="">
-  </div>
+      <!-- ======================== EN-TÊTE ======================== -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <button class="brand" data-action="scroll" data-target="accueil">
+            <span class="brand-mark">B</span>
+            <span class="brand-text">
+              <span class="brand-name" data-shop="name">Bella Mode</span>
+              <span class="brand-sub" data-shop="tagline">Mode algérienne</span>
+            </span>
+          </button>
 
-  <!-- Panier -->
-  <div id="fenetre-panier" class="fenetre cachee">
-    <div class="boite">
-      <button class="fermer" data-ferme="fenetre-panier">×</button>
-      <h2>Mon panier</h2>
-      <div id="contenu-panier"></div>
-      <p class="total">Total : <span id="total">0</span> DA</p>
-      <div id="form-panier"></div>
-      <p id="erreur-panier" class="erreur"></p>
-      <button id="commander-panier" class="btn rouge">Commander</button>
-      <p class="cod">Paiement à la livraison</p>
-    </div>
-  </div>
+          <nav class="main-nav" aria-label="Navigation principale">
+            <button class="nav-link" data-action="scroll" data-target="boutique">Boutique</button>
+            <button class="nav-link" data-action="category" data-category="Femme">Femme</button>
+            <button class="nav-link" data-action="category" data-category="Homme">Homme</button>
+            <button class="nav-link" data-action="scroll" data-target="histoire">Notre histoire</button>
+            <button class="nav-link" data-action="scroll" data-target="avis">Avis</button>
+          </nav>
 
-  <!-- Merci -->
-  <div id="fenetre-merci" class="fenetre cachee">
-    <div class="boite">
-      <button class="fermer" data-ferme="fenetre-merci">×</button>
-      <h2>Merci !</h2>
-      <p>Ta commande est bien reçue. On t'appelle bientôt pour confirmer la livraison.</p>
-      <button id="ok-merci" class="btn">OK</button>
-    </div>
-  </div>
+          <div class="header-actions">
+            <a
+              class="icon-link"
+              data-link="whatsapp-info"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Nous écrire sur WhatsApp"
+            >
+              <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+            </a>
+            <button class="bag-button" data-action="open-cart">
+              <svg class="icon"><use href="#i-bag"></use></svg>
+              <span class="bag-label">Panier</span>
+              <span class="bag-count" id="bag-count">0</span>
+            </button>
+            <button
+              class="menu-button"
+              id="menu-button"
+              data-action="toggle-menu"
+              aria-expanded="false"
+              aria-label="Ouvrir le menu"
+            >
+              <svg class="icon" id="menu-icon"><use href="#i-menu"></use></svg>
+            </button>
+          </div>
+        </div>
 
-  <script src="produits.js"></script>
-  <script>
-    var WILAYAS = ["Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda", "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla", "Oran", "El Bayadh", "Illizi", "Bordj Bou Arréridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela", "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "Timimoun", "Bordj Badji Mokhtar", "Ouled Djellal", "Béni Abbès", "In Salah", "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa"];
+        <div class="mobile-nav" id="mobile-nav">
+          <button class="mobile-link" data-action="scroll" data-target="boutique">Boutique</button>
+          <button class="mobile-link" data-action="category" data-category="Femme">Femme</button>
+          <button class="mobile-link" data-action="category" data-category="Homme">Homme</button>
+          <button class="mobile-link" data-action="scroll" data-target="histoire">Notre histoire</button>
+          <button class="mobile-link" data-action="scroll" data-target="avis">Avis</button>
+          <a
+            class="btn btn-primary btn-block"
+            data-link="whatsapp-info"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+            Commander sur WhatsApp
+          </a>
+        </div>
+      </header>
 
-    var panier = JSON.parse(localStorage.getItem('panier') || '[]');
-    var client = JSON.parse(localStorage.getItem('client') || '{}');
-    var produitActuel = null;
-    var tailleChoisie = null;
-    var quantite = 1;
+      <main>
+        <!-- ========================== HÉRO ========================== -->
+        <section class="hero" id="accueil">
+          <div class="container hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow">Collection Automne · Hiver 2026</p>
+              <h1>L'élégance algérienne, <em>réinventée</em>.</h1>
+              <p class="hero-lead">
+                Des vêtements et accessoires choisis avec soin, pour la femme et l'homme
+                d'aujourd'hui. Commandez en quelques clics, payez à la livraison.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-action="scroll" data-target="boutique">
+                  Découvrir la collection
+                  <svg class="icon"><use href="#i-arrow"></use></svg>
+                </button>
+                <a
+                  class="btn btn-ghost"
+                  data-link="whatsapp-info"
+                  href="#"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+                  Commander sur WhatsApp
+                </a>
+              </div>
+              <div class="hero-meta">
+                <div>
+                  <strong>58</strong>
+                  <span>wilayas livrées</span>
+                </div>
+                <div>
+                  <strong>24–72h</strong>
+                  <span>expédition</span>
+                </div>
+                <div>
+                  <strong>7 jours</strong>
+                  <span>pour échanger</span>
+                </div>
+              </div>
+            </div>
 
-    function $(id) { return document.getElementById(id); }
-    function ouvrir(id) { $(id).classList.remove('cachee'); }
-    function fermer(id) { $(id).classList.add('cachee'); }
+            <div class="hero-visual">
+              <div class="hero-frame">
+                <img src="images/hero.jpg" alt="Intérieur de la boutique Bella Mode" fetchpriority="high" />
+              </div>
+              <div class="hero-badge">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Nouveautés chaque semaine</strong>
+                  <span>Sélectionnées avec soin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    function sauver() {
-      localStorage.setItem('panier', JSON.stringify(panier));
-      $('compteur').textContent = panier.length;
-    }
+        <!-- ======================== AVANTAGES ======================= -->
+        <section class="trust" aria-label="Nos engagements">
+          <div class="container trust-inner">
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-truck"></use></svg>
+              <div>
+                <strong>Livraison 58 wilayas</strong>
+                <span>À domicile ou en point relais</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-shield"></use></svg>
+              <div>
+                <strong>Paiement à la livraison</strong>
+                <span>Vous payez à la réception</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-refresh"></use></svg>
+              <div>
+                <strong>Échange sous 7 jours</strong>
+                <span>Une taille ne va pas ? On échange</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+              <div>
+                <strong>Commande sur WhatsApp</strong>
+                <span>Un conseil avant d'acheter</span>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    function champs(p) {
-      var o = '<option value="">Wilaya</option>';
-      WILAYAS.forEach(function (w, i) {
-        o += '<option value="' + (i + 1) + ' - ' + w + '">' + (i + 1) + ' - ' + w + '</option>';
-      });
-      return '<input type="text" id="' + p + '-nom" placeholder="Nom complet">' +
-        '<input type="tel" id="' + p + '-tel" placeholder="Numéro de téléphone">' +
-        '<select id="' + p + '-wilaya">' + o + '</select>';
-    }
+        <!-- ======================== COLLECTION ====================== -->
+        <section class="section collection" id="boutique">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">La boutique</p>
+                <h2 class="section-title">Notre collection</h2>
+              </div>
+              <p class="section-desc">
+                Des pièces essentielles et des nouveautés, à prix justes. Ajoutez au panier,
+                choisissez votre taille, on s'occupe du reste.
+              </p>
+            </div>
 
-    function remplirClient(p) {
-      $(p + '-nom').value = client.nom || '';
-      $(p + '-tel').value = client.telephone || '';
-      $(p + '-wilaya').value = client.wilaya || '';
-    }
+            <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+            <div class="product-grid" id="product-grid"></div>
+            <noscript>
+              <p style="margin-top: 24px">
+                Activez JavaScript dans votre navigateur pour afficher les produits et commander.
+              </p>
+            </noscript>
+          </div>
+        </section>
 
-    function lireClient(p) {
-      return {
-        nom: $(p + '-nom').value.trim(),
-        telephone: $(p + '-tel').value.trim(),
-        wilaya: $(p + '-wilaya').value
-      };
-    }
+        <!-- ========================= UNIVERS ======================== -->
+        <section class="section univers" aria-label="Nos univers">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">Pour chacun</p>
+                <h2 class="section-title">Trouvez votre style</h2>
+              </div>
+            </div>
+            <div class="univers-grid">
+              <button class="univers-card" data-action="category" data-category="Femme">
+                <img src="images/robe.jpg" alt="Femme" loading="lazy" />
+                <span class="univers-overlay">
+                  <span class="univers-note">Robes, abayas, vestes</span>
+                  <span class="univers-label">
+                    Femme
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+              <button class="univers-card" data-action="category" data-category="Homme">
+                <img src="images/veste.jpg" alt="Homme" loading="lazy" />
+                <span class="univers-overlay">
+                  <span class="univers-note">Chemises, jeans, vestes</span>
+                  <span class="univers-label">
+                    Homme
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+              <button class="univers-card" data-action="category" data-category="Accessoires">
+                <img src="images/sac.jpg" alt="Accessoires" loading="lazy" />
+                <span class="univers-overlay">
+                  <span class="univers-note">Sacs, foulards</span>
+                  <span class="univers-label">
+                    Accessoires
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
 
-    function clientValide(c) {
-      return c.nom && c.telephone.length >= 9 && c.wilaya;
-    }
+        <!-- ========================= HISTOIRE ======================= -->
+        <section class="section story" id="histoire">
+          <div class="container story-inner">
+            <div class="story-media" data-reveal>
+              <img src="images/story.jpg" alt="Vêtements présentés dans la boutique" loading="lazy" />
+              <div class="story-tag">
+                <span>Depuis 2026</span>
+                <strong>Née à Alger</strong>
+              </div>
+            </div>
+            <div class="story-copy" data-reveal>
+              <p class="kicker">Notre histoire</p>
+              <h2 class="section-title">La mode, sans intermédiaire.</h2>
+              <p>
+                Bella Mode est née d'une idée simple : rendre la belle mode accessible partout
+                en Algérie, avec des prix honnêtes et un service humain. Nous sélectionnons
+                chaque pièce pour sa qualité, sa coupe et sa durabilité.
+              </p>
+              <p>
+                Pas de paiement en ligne compliqué : vous commandez, nous vous conseillons sur
+                WhatsApp, et vous réglez à la livraison. Simple, rassurant, algérien.
+              </p>
+              <div class="stat-row">
+                <div class="stat">
+                  <strong>+2 000</strong>
+                  <span>commandes livrées</span>
+                </div>
+                <div class="stat">
+                  <strong>58</strong>
+                  <span>wilayas couvertes</span>
+                </div>
+                <div class="stat">
+                  <strong>4,9/5</strong>
+                  <span>satisfaction client</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    function envoyer(articles, c, erreurId, apres) {
-      var total = 0;
-      var lignes = articles.map(function (a) {
-        var s = a.prix * a.quantite;
-        total += s;
-        return '- ' + a.nom + ' (' + a.marque + ') taille ' + a.taille + ' x' + a.quantite + ' : ' + s + ' DA';
-      });
-      var message = lignes.join('\n') + '\nTotal : ' + total + ' DA\nPaiement à la livraison';
-      $(erreurId).textContent = 'Envoi en cours...';
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: CLE_COMMANDES,
-          subject: 'Nouvelle commande Bella Moda',
-          from_name: 'Bella Moda',
-          nom: c.nom,
-          telephone: c.telephone,
-          wilaya: c.wilaya,
-          commande: message
-        })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.success) {
-          client = c;
-          localStorage.setItem('client', JSON.stringify(c));
-          $(erreurId).textContent = '';
-          apres();
-          ouvrir('fenetre-merci');
-        } else {
-          $(erreurId).textContent = 'Envoi impossible, réessaie.';
-        }
-      }).catch(function () {
-        $(erreurId).textContent = 'Problème de connexion, réessaie.';
-      });
-    }
+        <!-- ===================== COMMENT COMMANDER ================== -->
+        <section class="section steps-section">
+          <div class="container">
+            <div class="section-head center" data-reveal>
+              <div>
+                <p class="kicker">Simple et sûr</p>
+                <h2 class="section-title">Comment commander</h2>
+              </div>
+            </div>
+            <div class="steps">
+              <div class="step" data-reveal>
+                <span class="step-num">01</span>
+                <h3>Choisissez vos articles</h3>
+                <p>Ajoutez vos pièces au panier et sélectionnez la taille.</p>
+              </div>
+              <div class="step" data-reveal>
+                <span class="step-num">02</span>
+                <h3>Laissez vos coordonnées</h3>
+                <p>Nom, téléphone, wilaya et adresse. Pas de carte bancaire.</p>
+              </div>
+              <div class="step" data-reveal>
+                <span class="step-num">03</span>
+                <h3>Payez à la livraison</h3>
+                <p>Vous réglez au livreur, une fois le colis reçu chez vous.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    function afficherProduits() {
-      var zone = $('liste-produits');
-      zone.innerHTML = '';
-      produits.forEach(function (p, i) {
-        var carte = document.createElement('div');
-        carte.className = 'carte';
-        var ancien = p.ancienPrix ? '<span class="ancien">' + p.ancienPrix + ' DA</span>' : '';
-        carte.innerHTML =
-          '<div class="cadre"><img loading="lazy" src="' + p.photos[0] + '" alt="' + p.nom + '"></div>' +
-          '<p class="marque">' + p.marque + '</p>' +
-          '<h3>' + p.nom + '</h3>' +
-          '<p class="prix">' + ancien + p.prix + ' DA</p>';
-        carte.onclick = function () { ouvrirProduit(i); };
-        zone.appendChild(carte);
-      });
-    }
-
-    function afficherPhoto(src) {
-      $('grande-photo').src = src;
-      $('photo-zoom').src = src;
-    }
-
-    function majResume() {
-      var tot = produitActuel.prix * quantite;
-      $('quantite').textContent = quantite;
-      $('resume-article').textContent = produitActuel.nom + ' x' + quantite;
-      $('resume-prix').textContent = tot + ' DA';
-      $('resume-total').textContent = tot + ' DA';
-      $('bouton-prix').textContent = tot + ' DA';
-    }
-
-    function ouvrirProduit(i) {
-      produitActuel = produits[i];
-      tailleChoisie = null;
-      quantite = 1;
-      $('erreur-produit').textContent = '';
-      $('detail-marque').textContent = produitActuel.marque;
-      $('detail-nom').textContent = produitActuel.nom;
-      $('detail-prix').textContent = produitActuel.prix + ' DA';
-      afficherPhoto(produitActuel.photos[0]);
-
-      var mini = $('miniatures');
-      mini.innerHTML = '';
-      produitActuel.photos.forEach(function (src) {
-        var m = document.createElement('img');
-        m.src = src;
-        m.onclick = function () { afficherPhoto(src); };
-        mini.appendChild(m);
-      });
-
-      var zt = $('tailles');
-      zt.innerHTML = '';
-      produitActuel.tailles.forEach(function (t) {
-        var b = document.createElement('button');
-        b.className = 'taille';
-        b.textContent = t;
-        b.onclick = function () {
-          tailleChoisie = t;
-          document.querySelectorAll('.taille').forEach(function (x) { x.classList.remove('actif'); });
-          b.classList.add('actif');
-          $('erreur-produit').textContent = '';
-        };
-        zt.appendChild(b);
-      });
-      majResume();
-      ouvrir('fenetre-produit');
-    }
-
-    $('moins').onclick = function () { if (quantite > 1) { quantite--; majResume(); } };
-    $('plus').onclick = function () { quantite++; majResume(); };
-
-    $('grande-photo').onclick = function () { ouvrir('zoom'); };
-    $('zoom').onclick = function () { fermer('zoom'); };
-
-    $('ajouter-panier').onclick = function () {
-      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
-      for (var k = 0; k < quantite; k++) {
-        panier.push({ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: 1 });
-      }
-      sauver();
-      fermer('fenetre-produit');
-      afficherPanier();
-    };
-
-    $('acheter-maintenant').onclick = function () {
-      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
-      var c = lireClient('p');
-      if (!clientValide(c)) { $('erreur-produit').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
-      var article = { nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: quantite };
-      envoyer([article], c, 'erreur-produit', function () { fermer('fenetre-produit'); });
-    };
-
-    function afficherPanier() {
-      var zone = $('contenu-panier');
-      zone.innerHTML = '';
-      var total = 0;
-      if (panier.length === 0) {
-        zone.innerHTML = '<p class="petit">Ton panier est vide.</p>';
-      }
-      panier.forEach(function (a, i) {
-        total += a.prix * a.quantite;
-        var ligne = document.createElement('div');
-        ligne.className = 'ligne';
-        ligne.innerHTML =
-          '<span>' + a.nom + ' (taille ' + a.taille + ')</span>' +
-          '<span>' + a.prix + ' DA <button class="retirer" data-i="' + i + '">×</button></span>';
-        zone.appendChild(ligne);
-      });
-      $('total').textContent = total;
-      zone.querySelectorAll('.retirer').forEach(function (b) {
-        b.onclick = function () {
-          panier.splice(parseInt(b.dataset.i), 1);
-          sauver();
-          afficherPanier();
-        };
-      });
-      $('erreur-panier').textContent = '';
-      ouvrir('fenetre-panier');
-    }
-
-    $('btn-panier').onclick = afficherPanier;
-
-    $('commander-panier').onclick = function () {
-      if (panier.length === 0) { $('erreur-panier').textContent = 'Ton panier est vide.'; return; }
-      var c = lireClient('c');
-      if (!clientValide(c)) { $('erreur-panier').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
-      envoyer(panier, c, 'erreur-panier', function () {
-        panier = [];
-        sauver();
-        fermer('fenetre-panier');
-      });
-    };
-
-    $('ok-merci').onclick = function () { fermer('fenetre-merci'); };
-
-    document.querySelectorAll('.fermer').forEach(function (b) {
-      b.onclick = function () { fermer(b.dataset.ferme); };
-    });
-
-    $('form-produit').innerHTML = champs('p');
-    $('form-panier').innerHTML = champs('c');
-    remplirClient('p');
-    remplirClient('c');
-    sauver();
-    afficherProduits();
-  </script>
-</body>
-</html>
+        <!-- =========================== AVIS ========================= -->
+        <section class="section reviews" id="avis">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">Elles et ils en parlent</p>
+                <h2 class="section-title">Vos retours</h2>
+              </div>
+              <p class="section-desc">Des clientes et clients de tout le pays, satisfaits.</p>
+            </div>
+            <div class="review-grid">
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  La robe est encore plus belle en vrai. Livraison rapide à Alger et la commande
+                  sur WhatsApp est très simple.
+                </blockquote>
+                <figcaption>
+                  <strong>Imene B.</strong>
+                  <span>Alger</span>
+                </figcaption>
+              </figure>
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  J'ai commandé une veste en jean pour mon frère. Tissu de qualité, taille
+                  parfaite. On a payé à la réception.
+                </blockquote>
+                <figcaption>
+                  <strong>Yacine M.</strong>
+                  <span>Oran</span>
+                </figcaption>
+              </figure>
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  Service au top : on m'a conseillée sur la
