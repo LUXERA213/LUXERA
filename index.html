@@ -23,7 +23,7 @@
     <div id="liste-produits" class="grille"></div>
   </main>
 
-  <!-- Fenêtre produit -->
+  <!-- Page produit -->
   <div id="fenetre-produit" class="fenetre cachee">
     <div class="boite grande">
       <button class="fermer" data-ferme="fenetre-produit">×</button>
@@ -40,8 +40,23 @@
           <p class="etiquette">Choisis ta taille</p>
           <div id="tailles" class="tailles"></div>
           <button id="ajouter-panier" class="btn">Ajouter au panier</button>
-          <button id="acheter-maintenant" class="btn or">Acheter maintenant</button>
-          <p id="message-erreur" class="erreur"></p>
+          <p class="etiquette">Pour commander, remplis le formulaire</p>
+          <div id="form-produit"></div>
+          <div class="resume">
+            <p class="ligne"><span id="resume-article"></span><span id="resume-prix"></span></p>
+            <p class="ligne"><span>Livraison</span><span>confirmée par téléphone</span></p>
+            <p class="ligne gras"><span>Total</span><span id="resume-total"></span></p>
+          </div>
+          <div class="achat">
+            <div class="qte">
+              <button id="moins">−</button>
+              <span id="quantite">1</span>
+              <button id="plus">+</button>
+            </div>
+            <button id="acheter-maintenant" class="btn rouge">Acheter maintenant <span id="bouton-prix"></span></button>
+          </div>
+          <p class="cod">Paiement à la livraison</p>
+          <p id="erreur-produit" class="erreur"></p>
         </div>
       </div>
     </div>
@@ -52,38 +67,39 @@
     <img id="photo-zoom" src="" alt="">
   </div>
 
-  <!-- Fenêtre panier -->
+  <!-- Panier -->
   <div id="fenetre-panier" class="fenetre cachee">
     <div class="boite">
       <button class="fermer" data-ferme="fenetre-panier">×</button>
       <h2>Mon panier</h2>
       <div id="contenu-panier"></div>
       <p class="total">Total : <span id="total">0</span> DA</p>
-      <button id="passer-commande" class="btn or">Commander</button>
+      <div id="form-panier"></div>
+      <p id="erreur-panier" class="erreur"></p>
+      <button id="commander-panier" class="btn rouge">Commander</button>
+      <p class="cod">Paiement à la livraison</p>
     </div>
   </div>
 
-  <!-- Fenêtre commande -->
-  <div id="fenetre-commande" class="fenetre cachee">
+  <!-- Merci -->
+  <div id="fenetre-merci" class="fenetre cachee">
     <div class="boite">
-      <button class="fermer" data-ferme="fenetre-commande">×</button>
-      <h2>Tes coordonnées</h2>
-      <p class="petit">Paiement à la livraison. Pas de paiement en ligne.</p>
-      <input type="text" id="nom" placeholder="Nom complet">
-      <input type="tel" id="telephone" placeholder="Numéro de téléphone">
-      <input type="text" id="wilaya" placeholder="Wilaya">
-      <input type="text" id="adresse" placeholder="Adresse complète">
-      <button id="envoyer-whatsapp" class="btn vert">Commander par WhatsApp</button>
-      <button id="envoyer-email" class="btn bleu">Commander par email</button>
+      <button class="fermer" data-ferme="fenetre-merci">×</button>
+      <h2>Merci !</h2>
+      <p>Ta commande est bien reçue. On t'appelle bientôt pour confirmer la livraison.</p>
+      <button id="ok-merci" class="btn">OK</button>
     </div>
   </div>
 
   <script src="produits.js"></script>
   <script>
+    var WILAYAS = ["Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda", "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla", "Oran", "El Bayadh", "Illizi", "Bordj Bou Arréridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela", "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "Timimoun", "Bordj Badji Mokhtar", "Ouled Djellal", "Béni Abbès", "In Salah", "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa"];
+
     var panier = JSON.parse(localStorage.getItem('panier') || '[]');
     var client = JSON.parse(localStorage.getItem('client') || '{}');
     var produitActuel = null;
     var tailleChoisie = null;
+    var quantite = 1;
 
     function $(id) { return document.getElementById(id); }
     function ouvrir(id) { $(id).classList.remove('cachee'); }
@@ -92,6 +108,70 @@
     function sauver() {
       localStorage.setItem('panier', JSON.stringify(panier));
       $('compteur').textContent = panier.length;
+    }
+
+    function champs(p) {
+      var o = '<option value="">Wilaya</option>';
+      WILAYAS.forEach(function (w, i) {
+        o += '<option value="' + (i + 1) + ' - ' + w + '">' + (i + 1) + ' - ' + w + '</option>';
+      });
+      return '<input type="text" id="' + p + '-nom" placeholder="Nom complet">' +
+        '<input type="tel" id="' + p + '-tel" placeholder="Numéro de téléphone">' +
+        '<select id="' + p + '-wilaya">' + o + '</select>';
+    }
+
+    function remplirClient(p) {
+      $(p + '-nom').value = client.nom || '';
+      $(p + '-tel').value = client.telephone || '';
+      $(p + '-wilaya').value = client.wilaya || '';
+    }
+
+    function lireClient(p) {
+      return {
+        nom: $(p + '-nom').value.trim(),
+        telephone: $(p + '-tel').value.trim(),
+        wilaya: $(p + '-wilaya').value
+      };
+    }
+
+    function clientValide(c) {
+      return c.nom && c.telephone.length >= 9 && c.wilaya;
+    }
+
+    function envoyer(articles, c, erreurId, apres) {
+      var total = 0;
+      var lignes = articles.map(function (a) {
+        var s = a.prix * a.quantite;
+        total += s;
+        return '- ' + a.nom + ' (' + a.marque + ') taille ' + a.taille + ' x' + a.quantite + ' : ' + s + ' DA';
+      });
+      var message = lignes.join('\n') + '\nTotal : ' + total + ' DA\nPaiement à la livraison';
+      $(erreurId).textContent = 'Envoi en cours...';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: CLE_COMMANDES,
+          subject: 'Nouvelle commande Bella Moda',
+          from_name: 'Bella Moda',
+          nom: c.nom,
+          telephone: c.telephone,
+          wilaya: c.wilaya,
+          commande: message
+        })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.success) {
+          client = c;
+          localStorage.setItem('client', JSON.stringify(c));
+          $(erreurId).textContent = '';
+          apres();
+          ouvrir('fenetre-merci');
+        } else {
+          $(erreurId).textContent = 'Envoi impossible, réessaie.';
+        }
+      }).catch(function () {
+        $(erreurId).textContent = 'Problème de connexion, réessaie.';
+      });
     }
 
     function afficherProduits() {
@@ -116,10 +196,20 @@
       $('photo-zoom').src = src;
     }
 
+    function majResume() {
+      var tot = produitActuel.prix * quantite;
+      $('quantite').textContent = quantite;
+      $('resume-article').textContent = produitActuel.nom + ' x' + quantite;
+      $('resume-prix').textContent = tot + ' DA';
+      $('resume-total').textContent = tot + ' DA';
+      $('bouton-prix').textContent = tot + ' DA';
+    }
+
     function ouvrirProduit(i) {
       produitActuel = produits[i];
       tailleChoisie = null;
-      $('message-erreur').textContent = '';
+      quantite = 1;
+      $('erreur-produit').textContent = '';
       $('detail-marque').textContent = produitActuel.marque;
       $('detail-nom').textContent = produitActuel.nom;
       $('detail-prix').textContent = produitActuel.prix + ' DA';
@@ -144,42 +234,36 @@
           tailleChoisie = t;
           document.querySelectorAll('.taille').forEach(function (x) { x.classList.remove('actif'); });
           b.classList.add('actif');
-          $('message-erreur').textContent = '';
+          $('erreur-produit').textContent = '';
         };
         zt.appendChild(b);
       });
+      majResume();
       ouvrir('fenetre-produit');
     }
 
-    function verifierTaille() {
-      if (!tailleChoisie) {
-        $('message-erreur').textContent = 'Choisis une taille d\'abord.';
-        return false;
-      }
-      return true;
-    }
-
-    function ajouterAuPanier() {
-      panier.push({ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie });
-      sauver();
-    }
+    $('moins').onclick = function () { if (quantite > 1) { quantite--; majResume(); } };
+    $('plus').onclick = function () { quantite++; majResume(); };
 
     $('grande-photo').onclick = function () { ouvrir('zoom'); };
     $('zoom').onclick = function () { fermer('zoom'); };
 
     $('ajouter-panier').onclick = function () {
-      if (!verifierTaille()) return;
-      ajouterAuPanier();
+      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
+      for (var k = 0; k < quantite; k++) {
+        panier.push({ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: 1 });
+      }
+      sauver();
       fermer('fenetre-produit');
       afficherPanier();
     };
 
     $('acheter-maintenant').onclick = function () {
-      if (!verifierTaille()) return;
-      panier = [{ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie }];
-      sauver();
-      fermer('fenetre-produit');
-      ouvrirCommande();
+      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
+      var c = lireClient('p');
+      if (!clientValide(c)) { $('erreur-produit').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
+      var article = { nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: quantite };
+      envoyer([article], c, 'erreur-produit', function () { fermer('fenetre-produit'); });
     };
 
     function afficherPanier() {
@@ -190,7 +274,7 @@
         zone.innerHTML = '<p class="petit">Ton panier est vide.</p>';
       }
       panier.forEach(function (a, i) {
-        total += a.prix;
+        total += a.prix * a.quantite;
         var ligne = document.createElement('div');
         ligne.className = 'ligne';
         ligne.innerHTML =
@@ -206,59 +290,33 @@
           afficherPanier();
         };
       });
+      $('erreur-panier').textContent = '';
       ouvrir('fenetre-panier');
     }
 
     $('btn-panier').onclick = afficherPanier;
 
-    function ouvrirCommande() {
-      $('nom').value = client.nom || '';
-      $('telephone').value = client.telephone || '';
-      $('wilaya').value = client.wilaya || '';
-      $('adresse').value = client.adresse || '';
-      fermer('fenetre-panier');
-      ouvrir('fenetre-commande');
-    }
-
-    $('passer-commande').onclick = function () {
-      if (panier.length === 0) return;
-      ouvrirCommande();
-    };
-
-    function construireMessage() {
-      client = {
-        nom: $('nom').value, telephone: $('telephone').value,
-        wilaya: $('wilaya').value, adresse: $('adresse').value
-      };
-      localStorage.setItem('client', JSON.stringify(client));
-      var total = 0;
-      var lignes = panier.map(function (a) {
-        total += a.prix;
-        return '- ' + a.nom + ' (' + a.marque + ') taille ' + a.taille + ' : ' + a.prix + ' DA';
+    $('commander-panier').onclick = function () {
+      if (panier.length === 0) { $('erreur-panier').textContent = 'Ton panier est vide.'; return; }
+      var c = lireClient('c');
+      if (!clientValide(c)) { $('erreur-panier').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
+      envoyer(panier, c, 'erreur-panier', function () {
+        panier = [];
+        sauver();
+        fermer('fenetre-panier');
       });
-      return 'Nouvelle commande Bella Moda\n' + lignes.join('\n') +
-        '\nTotal : ' + total + ' DA' +
-        '\nNom : ' + client.nom +
-        '\nTéléphone : ' + client.telephone +
-        '\nWilaya : ' + client.wilaya +
-        '\nAdresse : ' + client.adresse +
-        '\nPaiement à la livraison';
-    }
-
-    $('envoyer-whatsapp').onclick = function () {
-      window.open('https://wa.me/' + NUMERO_WHATSAPP + '?text=' + encodeURIComponent(construireMessage()), '_blank');
     };
 
-    $('envoyer-email').onclick = function () {
-      window.location.href = 'mailto:' + EMAIL_BOUTIQUE +
-        '?subject=' + encodeURIComponent('Nouvelle commande Bella Moda') +
-        '&body=' + encodeURIComponent(construireMessage());
-    };
+    $('ok-merci').onclick = function () { fermer('fenetre-merci'); };
 
     document.querySelectorAll('.fermer').forEach(function (b) {
       b.onclick = function () { fermer(b.dataset.ferme); };
     });
 
+    $('form-produit').innerHTML = champs('p');
+    $('form-panier').innerHTML = champs('c');
+    remplirClient('p');
+    remplirClient('c');
     sauver();
     afficherProduits();
   </script>
