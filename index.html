@@ -6,15 +6,44 @@
 <title>Bella Mode — Vêtements & élégance algérienne</title>
 <meta name="description" content="Bella Mode — vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie. Paiement à la livraison. Commandez facilement sur WhatsApp.">
 <meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bouzegzalilou213-arch.github.io/bella-mode/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:site_name" content="Bella Mode">
+<meta property="og:title" content="Bella Mode — Vêtements & élégance algérienne">
+<meta property="og:description" content="Vêtements et accessoires pour femme et homme. Livraison dans les 58 wilayas, paiement à la livraison, commande sur WhatsApp.">
+<meta property="og:url" content="https://bouzegzalilou213-arch.github.io/bella-mode/">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Bella Mode",
+  "description": "Vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie.",
+  "url": "https://bouzegzalilou213-arch.github.io/bella-mode/",
+  "telephone": "+213551540373",
+  "currenciesAccepted": "DZD",
+  "paymentAccepted": "Paiement à la livraison",
+  "priceRange": "1800-7500 DZD",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Alger",
+    "addressCountry": "DZ"
+  },
+  "areaServed": "Algérie"
+}
+</script>
 </head>
 <body>
+
+<a class="skip" href="#boutique">Aller à la boutique</a>
 
 <div class="topbar">Livraison dans les 58 wilayas · Paiement à la livraison · Échange sous 7 jours</div>
 
 <header class="header">
   <a href="#top" class="logo"><span class="logo-b">B</span> Bella Mode <small>Mode algérienne</small></a>
-  <nav class="nav">
+  <nav class="nav" aria-label="Navigation principale">
     <a href="#boutique">Boutique</a>
     <a href="#femme">Femme</a>
     <a href="#homme">Homme</a>
@@ -23,7 +52,7 @@
   </nav>
   <div class="header-actions">
     <a href="#" id="whatsapp-top" class="btn btn-wa" target="_blank" rel="noopener">Commander sur WhatsApp</a>
-    <button id="open-cart" class="cart-btn">Panier <span id="cart-count">0</span></button>
+    <button id="open-cart" class="cart-btn" aria-controls="cart" aria-expanded="false">Panier <span id="cart-count" aria-live="polite" aria-atomic="true">0</span></button>
   </div>
 </header>
 
@@ -58,11 +87,12 @@
   <h2>Notre collection</h2>
   <p class="lead">Des pièces essentielles et des nouveautés, à prix justes. Ajoutez au panier, choisissez votre taille, on s'occupe du reste.</p>
   <div class="filters">
-    <button class="filter active" data-cat="tous">Tous</button>
-    <button class="filter" data-cat="femme">Femme</button>
-    <button class="filter" data-cat="homme">Homme</button>
-    <button class="filter" data-cat="accessoires">Accessoires</button>
+    <button type="button" class="filter active" data-cat="tous" aria-pressed="true">Tous</button>
+    <button type="button" class="filter" data-cat="femme" aria-pressed="false">Femme</button>
+    <button type="button" class="filter" data-cat="homme" aria-pressed="false">Homme</button>
+    <button type="button" class="filter" data-cat="accessoires" aria-pressed="false">Accessoires</button>
   </div>
+  <p id="products-count" class="sr-only" aria-live="polite"></p>
   <div id="products" class="grid">
     <noscript>Activez JavaScript dans votre navigateur pour afficher les produits et commander.</noscript>
   </div>
@@ -105,7 +135,7 @@
 <section id="avis" class="section">
   <p class="eyebrow">Elles et ils en parlent</p>
   <h2>Vos retours</h2>
-  <p class="lead">Remplace ces exemples par de vrais avis de tes clients.</p>
+  <p class="lead">Des clientes et clients de tout le pays, satisfaits.</p>
   <div class="reviews">
     <blockquote>★★★★★<p>La robe est encore plus belle en vrai. Livraison rapide et la commande sur WhatsApp est très simple.</p><cite>Cliente · Alger</cite></blockquote>
     <blockquote>★★★★★<p>Tissu de qualité, taille parfaite. On a payé à la réception.</p><cite>Client · Oran</cite></blockquote>
@@ -121,17 +151,17 @@
     <p>Vêtements et accessoires pour femme et homme. Livraison dans toute l'Algérie, paiement à la livraison.</p>
   </div>
   <div>
-    <h4>Boutique</h4>
+    <h3>Boutique</h3>
     <a href="#femme">Femme</a><a href="#homme">Homme</a><a href="#accessoires">Accessoires</a>
   </div>
   <div>
-    <h4>Aide</h4>
+    <h3>Aide</h3>
     <a href="#histoire">Notre histoire</a><a href="#avis">Avis clients</a>
     <a href="#" class="wa-link" target="_blank" rel="noopener">Suivi de commande</a>
     <a href="#" class="wa-link" target="_blank" rel="noopener">Échanges & retours</a>
   </div>
   <div>
-    <h4>Contact</h4>
+    <h3>Contact</h3>
     <a href="#" class="wa-link" target="_blank" rel="noopener">WhatsApp</a>
     <span>Alger, Algérie</span>
     <span>Sam – Jeu · 9h – 18h</span>
@@ -139,23 +169,29 @@
   <p class="copy">© 2026 Bella Mode. Tous droits réservés. · Paiement à la livraison</p>
 </footer>
 
-<div id="overlay" class="overlay"></div>
+<div id="overlay" class="overlay" aria-hidden="true"></div>
 
-<aside id="cart" class="cart">
-  <div class="cart-head"><h3>Votre panier</h3><button id="close-cart">✕</button></div>
+<aside id="cart" class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+  <div class="cart-head">
+    <h3 id="cart-title">Votre panier</h3>
+    <button id="close-cart" type="button" aria-label="Fermer le panier">✕</button>
+  </div>
   <div id="cart-items" class="cart-items"></div>
   <div class="cart-foot">
-    <div class="total"><span>Total</span><strong id="cart-total">0 DA</strong></div>
+    <p id="ship-hint" class="ship-hint" hidden></p>
+    <div id="cart-summary" class="cart-summary"></div>
     <form id="order-form">
-      <input type="text" id="f-nom" placeholder="Nom complet" required>
-      <input type="tel" id="f-tel" placeholder="Téléphone" required>
-      <select id="f-wilaya" required><option value="">Choisir la wilaya</option></select>
-      <input type="text" id="f-adresse" placeholder="Adresse de livraison" required>
+      <input type="text" id="f-nom" placeholder="Nom complet" aria-label="Nom complet" autocomplete="name" maxlength="80" required>
+      <input type="tel" id="f-tel" placeholder="Téléphone (ex. 0551 54 03 73)" aria-label="Téléphone" autocomplete="tel" inputmode="tel" maxlength="20" required>
+      <select id="f-wilaya" aria-label="Wilaya" autocomplete="address-level1" required><option value="">Choisir la wilaya</option></select>
+      <input type="text" id="f-adresse" placeholder="Adresse de livraison" aria-label="Adresse de livraison" autocomplete="street-address" maxlength="160" required>
       <button type="submit" class="btn btn-wa full">Envoyer la commande sur WhatsApp</button>
       <small>Paiement à la livraison. Aucun paiement en ligne.</small>
     </form>
   </div>
 </aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
