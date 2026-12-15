@@ -3,56 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bella Mode — Vêtements & élégance algérienne</title>
-<meta name="description" content="Bella Mode — vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie. Paiement à la livraison. Commandez facilement sur WhatsApp.">
+<title>Bella Mode — Mode féminine algérienne</title>
+<meta name="description" content="Bella Mode — robes, abayas et vestes pour femme, livrées dans les 58 wilayas d'Algérie. Paiement à la livraison.">
 <meta name="theme-color" content="#f6f1e7">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bouzegzalilou213-arch.github.io/bella-mode/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_DZ">
-<meta property="og:site_name" content="Bella Mode">
-<meta property="og:title" content="Bella Mode — Vêtements & élégance algérienne">
-<meta property="og:description" content="Vêtements et accessoires pour femme et homme. Livraison dans les 58 wilayas, paiement à la livraison, commande sur WhatsApp.">
-<meta property="og:url" content="https://bouzegzalilou213-arch.github.io/bella-mode/">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "Bella Mode",
-  "description": "Vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie.",
-  "url": "https://bouzegzalilou213-arch.github.io/bella-mode/",
-  "telephone": "+213551540373",
-  "currenciesAccepted": "DZD",
-  "paymentAccepted": "Paiement à la livraison",
-  "priceRange": "1800-7500 DZD",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Alger",
-    "addressCountry": "DZ"
-  },
-  "areaServed": "Algérie"
-}
-</script>
 </head>
 <body>
 
 <a class="skip" href="#boutique">Aller à la boutique</a>
-
 <div class="topbar">Livraison dans les 58 wilayas · Paiement à la livraison · Échange sous 7 jours</div>
 
 <header class="header">
-  <a href="#top" class="logo"><span class="logo-b">B</span> Bella Mode <small>Mode algérienne</small></a>
+  <a href="#top" class="logo"><span class="logo-b">B</span> Bella Mode <small>Mode féminine</small></a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="#boutique">Boutique</a>
-    <a href="#femme">Femme</a>
-    <a href="#homme">Homme</a>
+    <a href="#commander">Comment commander</a>
     <a href="#histoire">Notre histoire</a>
     <a href="#avis">Avis</a>
   </nav>
   <div class="header-actions">
-    <a href="#" id="whatsapp-top" class="btn btn-wa" target="_blank" rel="noopener">Commander sur WhatsApp</a>
-    <button id="open-cart" class="cart-btn" aria-controls="cart" aria-expanded="false">Panier <span id="cart-count" aria-live="polite" aria-atomic="true">0</span></button>
+    <button id="open-cart" class="cart-btn" aria-controls="cart" aria-expanded="false">Panier <span id="cart-count">0</span></button>
   </div>
 </header>
 
@@ -61,11 +31,10 @@
 <section class="hero">
   <div class="hero-text">
     <p class="eyebrow">Collection Automne · Hiver 2026</p>
-    <h1>L'élégance algérienne, <em>réinventée</em>.</h1>
-    <p>Des vêtements et accessoires choisis avec soin, pour la femme et l'homme d'aujourd'hui. Commandez en quelques clics, payez à la livraison.</p>
+    <h1>L'élégance algérienne, <em>au féminin</em>.</h1>
+    <p>Robes, abayas et vestes choisies avec soin. Commandez en quelques clics, payez à la livraison.</p>
     <div class="hero-btns">
       <a href="#boutique" class="btn btn-dark">Découvrir la collection</a>
-      <a href="#" class="btn btn-wa wa-link" target="_blank" rel="noopener">Commander sur WhatsApp</a>
     </div>
   </div>
   <div class="hero-card">
@@ -79,32 +48,14 @@
   <div><strong>Livraison 58 wilayas</strong><span>À domicile ou en point relais</span></div>
   <div><strong>Paiement à la livraison</strong><span>Vous payez à la réception</span></div>
   <div><strong>Échange sous 7 jours</strong><span>Une taille ne va pas ? On échange</span></div>
-  <div><strong>Commande sur WhatsApp</strong><span>Un conseil avant d'acheter</span></div>
 </section>
 
 <section id="boutique" class="section">
   <p class="eyebrow">La boutique</p>
   <h2>Notre collection</h2>
-  <p class="lead">Des pièces essentielles et des nouveautés, à prix justes. Ajoutez au panier, choisissez votre taille, on s'occupe du reste.</p>
-  <div class="filters">
-    <button type="button" class="filter active" data-cat="tous" aria-pressed="true">Tous</button>
-    <button type="button" class="filter" data-cat="femme" aria-pressed="false">Femme</button>
-    <button type="button" class="filter" data-cat="homme" aria-pressed="false">Homme</button>
-    <button type="button" class="filter" data-cat="accessoires" aria-pressed="false">Accessoires</button>
-  </div>
-  <p id="products-count" class="sr-only" aria-live="polite"></p>
+  <p class="lead">Cliquez sur un article pour voir les détails, choisir votre taille et commander.</p>
   <div id="products" class="grid">
     <noscript>Activez JavaScript dans votre navigateur pour afficher les produits et commander.</noscript>
-  </div>
-</section>
-
-<section class="section styles">
-  <p class="eyebrow">Pour chacun</p>
-  <h2>Trouvez votre style</h2>
-  <div class="style-grid">
-    <a href="#femme" class="style-card" data-go="femme"><span>F</span><h3>Femme</h3><p>Robes, abayas, vestes</p></a>
-    <a href="#homme" class="style-card" data-go="homme"><span>H</span><h3>Homme</h3><p>Chemises, jeans, vestes</p></a>
-    <a href="#accessoires" class="style-card" data-go="accessoires"><span>A</span><h3>Accessoires</h3><p>Sacs, foulards</p></a>
   </div>
 </section>
 
@@ -113,7 +64,7 @@
     <p class="eyebrow">Notre histoire</p>
     <h2>La mode, sans intermédiaire.</h2>
     <p>Bella Mode est née d'une idée simple : rendre la belle mode accessible partout en Algérie, avec des prix honnêtes et un service humain. Nous sélectionnons chaque pièce pour sa qualité, sa coupe et sa durabilité.</p>
-    <p>Pas de paiement en ligne compliqué : vous commandez, nous vous conseillons sur WhatsApp, et vous réglez à la livraison. Simple, rassurant, algérien.</p>
+    <p>Pas de paiement en ligne compliqué : vous commandez sur le site, nous vous appelons pour confirmer, et vous réglez à la livraison.</p>
   </div>
   <div class="stats">
     <div><strong>58</strong><span>wilayas couvertes</span></div>
@@ -122,25 +73,38 @@
   </div>
 </section>
 
-<section class="section steps">
+<section id="commander" class="section steps">
   <p class="eyebrow">Simple et sûr</p>
   <h2>Comment commander</h2>
   <div class="steps-grid">
-    <div><b>01</b><h3>Choisissez vos articles</h3><p>Ajoutez vos pièces au panier et sélectionnez la taille.</p></div>
-    <div><b>02</b><h3>Laissez vos coordonnées</h3><p>Nom, téléphone, wilaya et adresse. Pas de carte bancaire.</p></div>
-    <div><b>03</b><h3>Payez à la livraison</h3><p>Vous réglez au livreur, une fois le colis reçu chez vous.</p></div>
+    <div><b>01</b><h3>Choisissez votre article</h3><p>Cliquez sur un article, regardez les détails et choisissez votre taille.</p></div>
+    <div><b>02</b><h3>Remplissez le formulaire</h3><p>Nom, téléphone, wilaya et adresse. Un seul clic pour envoyer, pas de carte bancaire.</p></div>
+    <div><b>03</b><h3>Nous vous appelons</h3><p>Nous confirmons votre commande par téléphone, puis vous payez au livreur à la réception.</p></div>
   </div>
 </section>
 
 <section id="avis" class="section">
-  <p class="eyebrow">Elles et ils en parlent</p>
-  <h2>Vos retours</h2>
-  <p class="lead">Des clientes et clients de tout le pays, satisfaits.</p>
-  <div class="reviews">
-    <blockquote>★★★★★<p>La robe est encore plus belle en vrai. Livraison rapide et la commande sur WhatsApp est très simple.</p><cite>Cliente · Alger</cite></blockquote>
-    <blockquote>★★★★★<p>Tissu de qualité, taille parfaite. On a payé à la réception.</p><cite>Client · Oran</cite></blockquote>
-    <blockquote>★★★★★<p>On m'a conseillée sur la taille avant de valider. Je recommande.</p><cite>Cliente · Constantine</cite></blockquote>
+  <p class="eyebrow">Elles en parlent</p>
+  <h2>Avis de nos clientes</h2>
+  <div id="reviews-list" class="reviews">
+    <p class="empty-reviews">Soyez la première à laisser votre avis après votre commande.</p>
   </div>
+  <form id="review-form" class="review-form">
+    <h3>Laissez votre avis</h3>
+    <input type="text" id="r-nom" placeholder="Votre prénom" maxlength="40" required>
+    <input type="text" id="r-ville" placeholder="Votre ville" maxlength="40">
+    <select id="r-note" aria-label="Note" required>
+      <option value="5">★★★★★ Excellent</option>
+      <option value="4">★★★★ Très bien</option>
+      <option value="3">★★★ Bien</option>
+      <option value="2">★★ Moyen</option>
+      <option value="1">★ Décevant</option>
+    </select>
+    <textarea id="r-texte" placeholder="Votre avis" rows="4" maxlength="500" required></textarea>
+    <input type="text" id="r-piege" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn btn-dark">Envoyer mon avis</button>
+    <small>Votre avis est vérifié avant d'être publié.</small>
+  </form>
 </section>
 
 </main>
@@ -148,21 +112,18 @@
 <footer class="footer">
   <div>
     <div class="logo"><span class="logo-b">B</span> Bella Mode</div>
-    <p>Vêtements et accessoires pour femme et homme. Livraison dans toute l'Algérie, paiement à la livraison.</p>
+    <p>Mode féminine algérienne. Livraison dans toute l'Algérie, paiement à la livraison.</p>
   </div>
   <div>
     <h3>Boutique</h3>
-    <a href="#femme">Femme</a><a href="#homme">Homme</a><a href="#accessoires">Accessoires</a>
+    <a href="#boutique">Collection</a><a href="#commander">Comment commander</a>
   </div>
   <div>
     <h3>Aide</h3>
-    <a href="#histoire">Notre histoire</a><a href="#avis">Avis clients</a>
-    <a href="#" class="wa-link" target="_blank" rel="noopener">Suivi de commande</a>
-    <a href="#" class="wa-link" target="_blank" rel="noopener">Échanges & retours</a>
+    <a href="#histoire">Notre histoire</a><a href="#avis">Avis clientes</a>
   </div>
   <div>
     <h3>Contact</h3>
-    <a href="#" class="wa-link" target="_blank" rel="noopener">WhatsApp</a>
     <span>Alger, Algérie</span>
     <span>Sam – Jeu · 9h – 18h</span>
   </div>
@@ -171,6 +132,23 @@
 
 <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+<!-- Fiche produit -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="m-nom" hidden>
+  <div class="modal-box">
+    <button id="close-modal" type="button" class="modal-close" aria-label="Fermer">✕</button>
+    <div id="m-img" class="modal-img"></div>
+    <div class="modal-body">
+      <span id="m-cat" class="cat"></span>
+      <h3 id="m-nom"></h3>
+      <div id="m-prix" class="price"></div>
+      <p id="m-desc" class="m-desc"></p>
+      <div id="m-tailles" class="sizes" role="group" aria-label="Tailles"></div>
+      <button id="m-add" type="button" class="add">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Panier + commande -->
 <aside id="cart" class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
   <div class="cart-head">
     <h3 id="cart-title">Votre panier</h3>
@@ -185,7 +163,8 @@
       <input type="tel" id="f-tel" placeholder="Téléphone (ex. 0551 54 03 73)" aria-label="Téléphone" autocomplete="tel" inputmode="tel" maxlength="20" required>
       <select id="f-wilaya" aria-label="Wilaya" autocomplete="address-level1" required><option value="">Choisir la wilaya</option></select>
       <input type="text" id="f-adresse" placeholder="Adresse de livraison" aria-label="Adresse de livraison" autocomplete="street-address" maxlength="160" required>
-      <button type="submit" class="btn btn-wa full">Envoyer la commande sur WhatsApp</button>
+      <input type="text" id="f-piege" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="order-btn" class="btn btn-dark full">Confirmer la commande</button>
       <small>Paiement à la livraison. Aucun paiement en ligne.</small>
     </form>
   </div>
