@@ -1,177 +1,401 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bella Mode — Mode féminine algérienne</title>
-<meta name="description" content="Bella Mode — robes, abayas et vestes pour femme, livrées dans les 58 wilayas d'Algérie. Paiement à la livraison.">
-<meta name="theme-color" content="#f6f1e7">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Moda</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="bandeau">Livraison dans les 58 wilayas – Paiement à la livraison</div>
 
-<a class="skip" href="#boutique">Aller à la boutique</a>
-<div class="topbar">Livraison dans les 58 wilayas · Paiement à la livraison · Échange sous 7 jours</div>
+  <header>
+    <h1>Bella Moda</h1>
+    <div class="droite">
+      <a id="lien-tel" class="lien-service" href="#">Service client</a>
+      <button id="btn-panier" class="icone-panier">Panier <span id="compteur">0</span></button>
+    </div>
+  </header>
 
-<header class="header">
-  <a href="#top" class="logo"><span class="logo-b">B</span> Bella Mode <small>Mode féminine</small></a>
-  <nav class="nav" aria-label="Navigation principale">
-    <a href="#boutique">Boutique</a>
-    <a href="#commander">Comment commander</a>
-    <a href="#histoire">Notre histoire</a>
-    <a href="#avis">Avis</a>
-  </nav>
-  <div class="header-actions">
-    <button id="open-cart" class="cart-btn" aria-controls="cart" aria-expanded="false">Panier <span id="cart-count">0</span></button>
-  </div>
-</header>
+  <section class="accroche">
+    <h2>La mode italienne pour la femme algérienne</h2>
+    <p>Marques italiennes, qualité garantie</p>
+  </section>
 
-<main id="top">
+  <section class="garanties">
+    <div>✓ Livraison 58 wilayas</div>
+    <div>✓ Paiement à la livraison</div>
+    <div>✓ Qualité italienne</div>
+    <div>✓ Service client</div>
+  </section>
 
-<section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">Collection Automne · Hiver 2026</p>
-    <h1>L'élégance algérienne, <em>au féminin</em>.</h1>
-    <p>Robes, abayas et vestes choisies avec soin. Commandez en quelques clics, payez à la livraison.</p>
-    <div class="hero-btns">
-      <a href="#boutique" class="btn btn-dark">Découvrir la collection</a>
+  <main>
+    <div id="liste-produits" class="grille"></div>
+  </main>
+
+  <footer>
+    <h3>Service client</h3>
+    <p>Une question ? Une taille ? Écris-nous ou appelle-nous.</p>
+    <div class="contacts">
+      <a id="pied-appel" class="btn-contact" href="#">Appeler</a>
+      <a id="pied-wa" class="btn-contact vert" href="#" target="_blank">WhatsApp</a>
+    </div>
+    <p id="pied-num" class="num"></p>
+    <p class="copy">© Bella Moda</p>
+  </footer>
+
+  <a id="flottant-wa" class="flottant" href="#" target="_blank">WhatsApp</a>
+  <div id="toast" class="toast"></div>
+
+  <!-- Page produit -->
+  <div id="fenetre-produit" class="fenetre cachee">
+    <div class="boite grande">
+      <button class="fermer" data-ferme="fenetre-produit">×</button>
+      <div class="detail">
+        <div class="zone-photo">
+          <img id="grande-photo" src="" alt="">
+          <p class="astuce">Clique sur la photo pour zoomer</p>
+          <div id="miniatures" class="miniatures"></div>
+        </div>
+        <div class="infos">
+          <p id="detail-marque" class="marque"></p>
+          <h2 id="detail-nom"></h2>
+          <p id="detail-prix" class="prix"></p>
+          <p class="etiquette">Choisis ta taille</p>
+          <div id="tailles" class="tailles"></div>
+          <button id="ajouter-panier" class="btn">Ajouter au panier</button>
+          <p class="etiquette">Pour commander, remplis le formulaire</p>
+          <p class="taille-choisie">Taille choisie : <strong id="taille-affichee">à choisir</strong></p>
+          <div id="form-produit"></div>
+          <div class="resume">
+            <p class="ligne"><span id="resume-article"></span><span id="resume-prix"></span></p>
+            <p class="ligne"><span>Taille</span><span id="resume-taille">à choisir</span></p>
+            <p class="ligne"><span>Livraison</span><span>confirmée par téléphone</span></p>
+            <p class="ligne gras"><span>Total</span><span id="resume-total"></span></p>
+          </div>
+          <div class="achat">
+            <div class="qte">
+              <button id="moins">−</button>
+              <span id="quantite">1</span>
+              <button id="plus">+</button>
+            </div>
+            <button id="acheter-maintenant" class="btn rouge">Acheter maintenant <span id="bouton-prix"></span></button>
+          </div>
+          <p class="cod">Paiement à la livraison</p>
+          <p id="erreur-produit" class="erreur"></p>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="hero-card">
-    <div class="hero-badge">B</div>
-    <p><strong>Bella Mode</strong><br>Collection Automne · Hiver 2026</p>
-  </div>
-</section>
 
-<section class="perks">
-  <div><strong>Nouveautés chaque semaine</strong><span>Sélectionnées avec soin</span></div>
-  <div><strong>Livraison 58 wilayas</strong><span>À domicile ou en point relais</span></div>
-  <div><strong>Paiement à la livraison</strong><span>Vous payez à la réception</span></div>
-  <div><strong>Échange sous 7 jours</strong><span>Une taille ne va pas ? On échange</span></div>
-</section>
+  <!-- Zoom photo -->
+  <div id="zoom" class="fenetre cachee zoom">
+    <img id="photo-zoom" src="" alt="">
+  </div>
 
-<section id="boutique" class="section">
-  <p class="eyebrow">La boutique</p>
-  <h2>Notre collection</h2>
-  <p class="lead">Cliquez sur un article pour voir les détails, choisir votre taille et commander.</p>
-  <div id="products" class="grid">
-    <noscript>Activez JavaScript dans votre navigateur pour afficher les produits et commander.</noscript>
-  </div>
-</section>
-
-<section id="histoire" class="section story">
-  <div>
-    <p class="eyebrow">Notre histoire</p>
-    <h2>La mode, sans intermédiaire.</h2>
-    <p>Bella Mode est née d'une idée simple : rendre la belle mode accessible partout en Algérie, avec des prix honnêtes et un service humain. Nous sélectionnons chaque pièce pour sa qualité, sa coupe et sa durabilité.</p>
-    <p>Pas de paiement en ligne compliqué : vous commandez sur le site, nous vous appelons pour confirmer, et vous réglez à la livraison.</p>
-  </div>
-  <div class="stats">
-    <div><strong>58</strong><span>wilayas couvertes</span></div>
-    <div><strong>24–72h</strong><span>expédition</span></div>
-    <div><strong>7 jours</strong><span>pour échanger</span></div>
-  </div>
-</section>
-
-<section id="commander" class="section steps">
-  <p class="eyebrow">Simple et sûr</p>
-  <h2>Comment commander</h2>
-  <div class="steps-grid">
-    <div><b>01</b><h3>Choisissez votre article</h3><p>Cliquez sur un article, regardez les détails et choisissez votre taille.</p></div>
-    <div><b>02</b><h3>Remplissez le formulaire</h3><p>Nom, téléphone, wilaya et adresse. Un seul clic pour envoyer, pas de carte bancaire.</p></div>
-    <div><b>03</b><h3>Nous vous appelons</h3><p>Nous confirmons votre commande par téléphone, puis vous payez au livreur à la réception.</p></div>
-  </div>
-</section>
-
-<section id="avis" class="section">
-  <p class="eyebrow">Elles en parlent</p>
-  <h2>Avis de nos clientes</h2>
-  <div id="reviews-list" class="reviews">
-    <p class="empty-reviews">Soyez la première à laisser votre avis après votre commande.</p>
-  </div>
-  <form id="review-form" class="review-form">
-    <h3>Laissez votre avis</h3>
-    <input type="text" id="r-nom" placeholder="Votre prénom" maxlength="40" required>
-    <input type="text" id="r-ville" placeholder="Votre ville" maxlength="40">
-    <select id="r-note" aria-label="Note" required>
-      <option value="5">★★★★★ Excellent</option>
-      <option value="4">★★★★ Très bien</option>
-      <option value="3">★★★ Bien</option>
-      <option value="2">★★ Moyen</option>
-      <option value="1">★ Décevant</option>
-    </select>
-    <textarea id="r-texte" placeholder="Votre avis" rows="4" maxlength="500" required></textarea>
-    <input type="text" id="r-piege" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="btn btn-dark">Envoyer mon avis</button>
-    <small>Votre avis est vérifié avant d'être publié.</small>
-  </form>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div>
-    <div class="logo"><span class="logo-b">B</span> Bella Mode</div>
-    <p>Mode féminine algérienne. Livraison dans toute l'Algérie, paiement à la livraison.</p>
-  </div>
-  <div>
-    <h3>Boutique</h3>
-    <a href="#boutique">Collection</a><a href="#commander">Comment commander</a>
-  </div>
-  <div>
-    <h3>Aide</h3>
-    <a href="#histoire">Notre histoire</a><a href="#avis">Avis clientes</a>
-  </div>
-  <div>
-    <h3>Contact</h3>
-    <span>Alger, Algérie</span>
-    <span>Sam – Jeu · 9h – 18h</span>
-  </div>
-  <p class="copy">© 2026 Bella Mode. Tous droits réservés. · Paiement à la livraison</p>
-</footer>
-
-<div id="overlay" class="overlay" aria-hidden="true"></div>
-
-<!-- Fiche produit -->
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="m-nom" hidden>
-  <div class="modal-box">
-    <button id="close-modal" type="button" class="modal-close" aria-label="Fermer">✕</button>
-    <div id="m-img" class="modal-img"></div>
-    <div class="modal-body">
-      <span id="m-cat" class="cat"></span>
-      <h3 id="m-nom"></h3>
-      <div id="m-prix" class="price"></div>
-      <p id="m-desc" class="m-desc"></p>
-      <div id="m-tailles" class="sizes" role="group" aria-label="Tailles"></div>
-      <button id="m-add" type="button" class="add">Ajouter au panier</button>
+  <!-- Panier -->
+  <div id="fenetre-panier" class="fenetre cachee">
+    <div class="boite">
+      <button class="fermer" data-ferme="fenetre-panier">×</button>
+      <h2>Mon panier</h2>
+      <div id="contenu-panier"></div>
+      <p class="total">Total : <span id="total">0</span> DA</p>
+      <div id="form-panier"></div>
+      <p id="erreur-panier" class="erreur"></p>
+      <button id="commander-panier" class="btn rouge">Commander</button>
+      <p class="cod">Paiement à la livraison</p>
     </div>
   </div>
-</div>
 
-<!-- Panier + commande -->
-<aside id="cart" class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
-  <div class="cart-head">
-    <h3 id="cart-title">Votre panier</h3>
-    <button id="close-cart" type="button" aria-label="Fermer le panier">✕</button>
+  <!-- Merci -->
+  <div id="fenetre-merci" class="fenetre cachee">
+    <div class="boite">
+      <button class="fermer" data-ferme="fenetre-merci">×</button>
+      <h2>Merci !</h2>
+      <p>Ta commande est bien reçue. On t'appelle bientôt pour confirmer la livraison.</p>
+      <button id="ok-merci" class="btn">OK</button>
+    </div>
   </div>
-  <div id="cart-items" class="cart-items"></div>
-  <div class="cart-foot">
-    <p id="ship-hint" class="ship-hint" hidden></p>
-    <div id="cart-summary" class="cart-summary"></div>
-    <form id="order-form">
-      <input type="text" id="f-nom" placeholder="Nom complet" aria-label="Nom complet" autocomplete="name" maxlength="80" required>
-      <input type="tel" id="f-tel" placeholder="Téléphone (ex. 0551 54 03 73)" aria-label="Téléphone" autocomplete="tel" inputmode="tel" maxlength="20" required>
-      <select id="f-wilaya" aria-label="Wilaya" autocomplete="address-level1" required><option value="">Choisir la wilaya</option></select>
-      <input type="text" id="f-adresse" placeholder="Adresse de livraison" aria-label="Adresse de livraison" autocomplete="street-address" maxlength="160" required>
-      <input type="text" id="f-piege" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" id="order-btn" class="btn btn-dark full">Confirmer la commande</button>
-      <small>Paiement à la livraison. Aucun paiement en ligne.</small>
-    </form>
-  </div>
-</aside>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="produits.js"></script>
+  <script>
+    var WILAYAS = ["Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda", "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla", "Oran", "El Bayadh", "Illizi", "Bordj Bou Arréridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela", "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "Timimoun", "Bordj Badji Mokhtar", "Ouled Djellal", "Béni Abbès", "In Salah", "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa"];
 
-<script src="script.js"></script>
+    var panier = JSON.parse(localStorage.getItem('panier') || '[]');
+    var client = JSON.parse(localStorage.getItem('client') || '{}');
+    var produitActuel = null;
+    var tailleChoisie = null;
+    var quantite = 1;
+
+    function $(id) { return document.getElementById(id); }
+    function ouvrir(id) { $(id).classList.remove('cachee'); }
+    function fermer(id) { $(id).classList.add('cachee'); }
+
+    function toast(texte) {
+      var e = $('toast');
+      e.textContent = texte;
+      e.classList.add('visible');
+      setTimeout(function () { e.classList.remove('visible'); }, 2200);
+    }
+
+    function bump() {
+      var c = $('compteur');
+      c.classList.remove('bump');
+      void c.offsetWidth;
+      c.classList.add('bump');
+    }
+
+    function sauver() {
+      localStorage.setItem('panier', JSON.stringify(panier));
+      $('compteur').textContent = panier.length;
+    }
+
+    /* Service client */
+    var lienWa = 'https://wa.me/' + WHATSAPP_SERVICE + '?text=' + encodeURIComponent('Bonjour Bella Moda, j\u0027ai une question.');
+    $('lien-tel').href = 'tel:' + TELEPHONE_SERVICE;
+    $('pied-appel').href = 'tel:' + TELEPHONE_SERVICE;
+    $('pied-wa').href = lienWa;
+    $('flottant-wa').href = lienWa;
+    $('pied-num').textContent = TELEPHONE_SERVICE;
+
+    /* Animation d'apparition des cartes */
+    var obs = null;
+    if ('IntersectionObserver' in window) {
+      obs = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+    }
+
+    window.addEventListener('scroll', function () {
+      document.querySelector('header').classList.toggle('compact', window.scrollY > 40);
+    });
+
+    function champs(p) {
+      var o = '<option value="">Wilaya</option>';
+      WILAYAS.forEach(function (w, i) {
+        o += '<option value="' + (i + 1) + ' - ' + w + '">' + (i + 1) + ' - ' + w + '</option>';
+      });
+      return '<input type="text" id="' + p + '-nom" placeholder="Nom complet">' +
+        '<input type="tel" id="' + p + '-tel" placeholder="Numéro de téléphone">' +
+        '<select id="' + p + '-wilaya">' + o + '</select>';
+    }
+
+    function remplirClient(p) {
+      $(p + '-nom').value = client.nom || '';
+      $(p + '-tel').value = client.telephone || '';
+      $(p + '-wilaya').value = client.wilaya || '';
+    }
+
+    function lireClient(p) {
+      return {
+        nom: $(p + '-nom').value.trim(),
+        telephone: $(p + '-tel').value.trim(),
+        wilaya: $(p + '-wilaya').value
+      };
+    }
+
+    function clientValide(c) {
+      return c.nom && c.telephone.length >= 9 && c.wilaya;
+    }
+
+    function envoyer(articles, c, erreurId, apres) {
+      var total = 0;
+      var lignes = articles.map(function (a) {
+        var s = a.prix * a.quantite;
+        total += s;
+        return '- ' + a.nom + ' (' + a.marque + ') | TAILLE : ' + a.taille + ' | x' + a.quantite + ' : ' + s + ' DA';
+      });
+      var message = lignes.join('\n') + '\nTotal : ' + total + ' DA\nPaiement à la livraison';
+      $(erreurId).textContent = 'Envoi en cours...';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: CLE_COMMANDES,
+          subject: 'Nouvelle commande Bella Moda',
+          from_name: 'Bella Moda',
+          nom: c.nom,
+          telephone: c.telephone,
+          wilaya: c.wilaya,
+          commande: message
+        })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.success) {
+          client = c;
+          localStorage.setItem('client', JSON.stringify(c));
+          $(erreurId).textContent = '';
+          apres();
+          ouvrir('fenetre-merci');
+        } else {
+          $(erreurId).textContent = 'Envoi impossible, réessaie.';
+        }
+      }).catch(function () {
+        $(erreurId).textContent = 'Problème de connexion, réessaie.';
+      });
+    }
+
+    function afficherProduits() {
+      var zone = $('liste-produits');
+      zone.innerHTML = '';
+      produits.forEach(function (p, i) {
+        var carte = document.createElement('div');
+        carte.className = 'carte apparait';
+        var ancien = '';
+        var badge = '';
+        if (p.ancienPrix) {
+          ancien = '<span class="ancien">' + p.ancienPrix + ' DA</span>';
+          badge = '<span class="badge">-' + Math.round((1 - p.prix / p.ancienPrix) * 100) + '%</span>';
+        }
+        carte.innerHTML =
+          '<div class="cadre">' + badge +
+          '<img loading="lazy" src="' + p.photos[0] + '" alt="' + p.nom + '" onload="this.classList.add(\'charge\')" onerror="this.classList.add(\'charge\')"></div>' +
+          '<p class="marque">' + p.marque + '</p>' +
+          '<h3>' + p.nom + '</h3>' +
+          '<p class="prix">' + ancien + p.prix + ' DA</p>';
+        carte.onclick = function () { ouvrirProduit(i); };
+        zone.appendChild(carte);
+        if (obs) { obs.observe(carte); } else { carte.classList.add('visible'); }
+      });
+    }
+
+    function afficherPhoto(src) {
+      $('grande-photo').src = src;
+      $('photo-zoom').src = src;
+    }
+
+    function majResume() {
+      var tot = produitActuel.prix * quantite;
+      $('quantite').textContent = quantite;
+      $('resume-article').textContent = produitActuel.nom + ' x' + quantite;
+      $('resume-prix').textContent = tot + ' DA';
+      $('resume-total').textContent = tot + ' DA';
+      $('bouton-prix').textContent = tot + ' DA';
+    }
+
+    function ouvrirProduit(i) {
+      produitActuel = produits[i];
+      tailleChoisie = null;
+      quantite = 1;
+      $('taille-affichee').textContent = 'à choisir';
+      $('resume-taille').textContent = 'à choisir';
+      $('erreur-produit').textContent = '';
+      $('detail-marque').textContent = produitActuel.marque;
+      $('detail-nom').textContent = produitActuel.nom;
+      $('detail-prix').textContent = produitActuel.prix + ' DA';
+      afficherPhoto(produitActuel.photos[0]);
+
+      var mini = $('miniatures');
+      mini.innerHTML = '';
+      produitActuel.photos.forEach(function (src) {
+        var m = document.createElement('img');
+        m.src = src;
+        m.onclick = function () { afficherPhoto(src); };
+        mini.appendChild(m);
+      });
+
+      var zt = $('tailles');
+      zt.innerHTML = '';
+      produitActuel.tailles.forEach(function (t) {
+        var b = document.createElement('button');
+        b.className = 'taille';
+        b.textContent = t;
+        b.onclick = function () {
+          tailleChoisie = t;
+          document.querySelectorAll('.taille').forEach(function (x) { x.classList.remove('actif'); });
+          b.classList.add('actif');
+          $('taille-affichee').textContent = t;
+          $('resume-taille').textContent = t;
+          $('erreur-produit').textContent = '';
+        };
+        zt.appendChild(b);
+      });
+      majResume();
+      ouvrir('fenetre-produit');
+    }
+
+    $('moins').onclick = function () { if (quantite > 1) { quantite--; majResume(); } };
+    $('plus').onclick = function () { quantite++; majResume(); };
+
+    $('grande-photo').onclick = function () { ouvrir('zoom'); };
+    $('zoom').onclick = function () { fermer('zoom'); };
+
+    $('ajouter-panier').onclick = function () {
+      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
+      for (var k = 0; k < quantite; k++) {
+        panier.push({ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: 1 });
+      }
+      sauver();
+      bump();
+      fermer('fenetre-produit');
+      toast('Ajouté au panier');
+    };
+
+    $('acheter-maintenant').onclick = function () {
+      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
+      var c = lireClient('p');
+      if (!clientValide(c)) { $('erreur-produit').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
+      var article = { nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: quantite };
+      envoyer([article], c, 'erreur-produit', function () { fermer('fenetre-produit'); });
+    };
+
+    function afficherPanier() {
+      var zone = $('contenu-panier');
+      zone.innerHTML = '';
+      var total = 0;
+      if (panier.length === 0) {
+        zone.innerHTML = '<p class="petit">Ton panier est vide.</p>';
+      }
+      panier.forEach(function (a, i) {
+        total += a.prix * a.quantite;
+        var ligne = document.createElement('div');
+        ligne.className = 'ligne';
+        ligne.innerHTML =
+          '<span>' + a.nom + ' (taille ' + a.taille + ')</span>' +
+          '<span>' + a.prix + ' DA <button class="retirer" data-i="' + i + '">×</button></span>';
+        zone.appendChild(ligne);
+      });
+      $('total').textContent = total;
+      zone.querySelectorAll('.retirer').forEach(function (b) {
+        b.onclick = function () {
+          panier.splice(parseInt(b.dataset.i), 1);
+          sauver();
+          afficherPanier();
+        };
+      });
+      $('erreur-panier').textContent = '';
+      ouvrir('fenetre-panier');
+    }
+
+    $('btn-panier').onclick = afficherPanier;
+
+    $('commander-panier').onclick = function () {
+      if (panier.length === 0) { $('erreur-panier').textContent = 'Ton panier est vide.'; return; }
+      var c = lireClient('c');
+      if (!clientValide(c)) { $('erreur-panier').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
+      envoyer(panier, c, 'erreur-panier', function () {
+        panier = [];
+        sauver();
+        fermer('fenetre-panier');
+      });
+    };
+
+    $('ok-merci').onclick = function () { fermer('fenetre-merci'); };
+
+    document.querySelectorAll('.fermer').forEach(function (b) {
+      b.onclick = function () { fermer(b.dataset.ferme); };
+    });
+
+    $('form-produit').innerHTML = champs('p');
+    $('form-panier').innerHTML = champs('c');
+    remplirClient('p');
+    remplirClient('c');
+    sauver();
+    afficherProduits();
+  </script>
 </body>
 </html>
