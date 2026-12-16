@@ -54,7 +54,7 @@ const PRODUCTS = [
   },
   {
     code: "K557",
-    photos: ["3-1.JPG", "3-2.JPG", "3-3.JPG", "3-4.JPG", "3-5.JPG"],
+    photos: ["3-1.jpg", "3-2.jpg", "3-3.jpg", "3-4.jpg", "3-5.jpg"],
     colors: [
       { name: "Noir",        value: "#1c1c1c" },
       { name: "Abricot",     value: "#e8c7a8" },
@@ -66,7 +66,7 @@ const PRODUCTS = [
   },
   {
     code: "W8256",
-    photos: ["4-1.JPG", "4-2.JPG", "4-3.JPG", "4-4.JPG", "4-5.JPG"],
+    photos: ["4-1.JPEG", "4-2.JPEG", "4-3.JPEG", "4-4.JPEG", "4-5.JPEG"],
     colors: [
       { name: "Noir et blanc", value: "linear-gradient(135deg, #1f1f1f 0 50%, #f3eeea 50% 100%)" },
       { name: "Rose",          value: "#d8a7b6" },
@@ -93,7 +93,7 @@ const PRODUCTS = [
   },
   {
     code: "MS-03",
-    photos: ["6-1.JPG", "6-2.JPG", "6-3.JPG", "6-4.JPG", "6-5.JPG", "6-6.JPG", "6-7.JPG"],
+    photos: ["6-1.JPG", "6-2.jpg", "6-3.jpg", "6-4.jpg", "6-5.jpg", "6-6.jpg", "6-7.jpg"],
     colors: [
       { name: "Abricot", value: "#e8c7a8" },
       { name: "Rouge",   value: "#c44747" },
@@ -157,7 +157,7 @@ const PRODUCTS = [
   },
   {
     code: "QF9026",
-    photos: ["11-1.JPG", "11-2.JPG", "11-3.JPG"],
+    photos: ["11-1.JPEG", "11-2.JPEG", "11-3.JPEG"],
     colors: [
       { name: "Blanc", value: "#f3eeea" },
       { name: "Beige", value: "#d8c7ae" },
@@ -168,7 +168,7 @@ const PRODUCTS = [
   },
   {
     code: "F3765",
-    photos: ["12-1.PNG", "12-2.PNG", "12-3.PNG", "12-4.PNG", "12-5.PNG", "12-6.PNG"],
+    photos: ["12-1.PNG.PNG", "12-2.PNG", "12-3.PNG", "12-4.PNG", "12-5.PNG", "12-6.PNG"],
     colors: [
       { name: "Beige",  value: "#d8c7ae" },
       { name: "Taupe",  value: "#9a8f86" },
@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     code: "P-0409",
-    photos: ["14-1.JPG", "14-2.JPG", "14-3.JPG", "14-4.JPG"],
+    photos: ["14-1.JPG", "14-2.jpg", "14-3.jpg", "14-4.jpg"],
     colors: [
       { name: "Café",  value: "#7a5a42" },
       { name: "Blanc", value: "#f3eeea" }
@@ -250,7 +250,7 @@ const PRODUCTS = [
   },
   {
     code: "F3776",
-    photos: ["19-1.JPG", "19-2.JPG", "19-3.JPG", "19-4.JPG", "19-5.JPG"],
+    photos: ["19-1.jpg", "19-2.jpg", "19-3.jpg", "19-4.jpg", "19-5.jpg"],
     colors: [
       { name: "Taupe",       value: "#9a8f86" },
       { name: "Blanc cassé", value: "#f1e9df" },
