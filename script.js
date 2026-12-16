@@ -28,7 +28,7 @@ const SHOP_WHATSAPP = "https://wa.me/213780248016";
 const PRODUCTS = [
   {
     code: "HH008",
-    photos: ["images/1.jpg"],
+    photos: ["images/HH008/1.png", "images/HH008/2.png", "images/HH008/3.png", "images/HH008/4.png", "images/HH008/5.png"],
     colors: [
       { name: "Noir",  value: "#1c1c1c" },
       { name: "Blanc", value: "#f3eeea" },
@@ -54,7 +54,7 @@ const PRODUCTS = [
   },
   {
     code: "K557",
-    photos: ["images/3.jpg"],
+    photos: ["images/K557/1.jpg", "images/K557/2.jpg", "images/K557/3.jpg", "images/K557/4.jpg", "images/K557/5.jpg"],
     colors: [
       { name: "Noir",        value: "#1c1c1c" },
       { name: "Abricot",     value: "#e8c7a8" },
@@ -66,7 +66,7 @@ const PRODUCTS = [
   },
   {
     code: "W8256",
-    photos: ["images/4.jpg"],
+    photos: ["images/W8256/1.jpg", "images/W8256/2.jpg", "images/W8256/3.jpg", "images/W8256/4.jpg", "images/W8256/5.jpg"],
     colors: [
       { name: "Noir et blanc", value: "linear-gradient(135deg, #1f1f1f 0 50%, #f3eeea 50% 100%)" },
       { name: "Rose",          value: "#d8a7b6" },
@@ -93,7 +93,7 @@ const PRODUCTS = [
   },
   {
     code: "MS-03",
-    photos: ["images/6.jpg"],
+    photos: ["images/MS-03/1.jpg", "images/MS-03/2.jpg", "images/MS-03/3.jpg", "images/MS-03/4.jpg", "images/MS-03/5.jpg", "images/MS-03/6.jpg", "images/MS-03/7.jpg"],
     colors: [
       { name: "Abricot", value: "#e8c7a8" },
       { name: "Rouge",   value: "#c44747" },
@@ -106,7 +106,7 @@ const PRODUCTS = [
   },
   {
     code: "OSM016",
-    photos: ["images/7.jpg"],
+    photos: ["images/OSM016/1.jpg", "images/OSM016/2.jpg", "images/OSM016/3.jpg", "images/OSM016/4.jpg", "images/OSM016/5.jpg"],
     colors: [
       { name: "Bordeaux", value: "#6f2f3a" },
       { name: "Marron",   value: "#6b4a36" },
@@ -157,7 +157,7 @@ const PRODUCTS = [
   },
   {
     code: "QF9026",
-    photos: ["images/11.jpg"],
+    photos: ["images/QF9026/1.jpg", "images/QF9026/2.jpg", "images/QF9026/3.jpg"],
     colors: [
       { name: "Blanc", value: "#f3eeea" },
       { name: "Beige", value: "#d8c7ae" },
@@ -168,7 +168,7 @@ const PRODUCTS = [
   },
   {
     code: "F3765",
-    photos: ["images/12.jpg"],
+    photos: ["images/F3765/1.png", "images/F3765/2.png", "images/F3765/3.png", "images/F3765/4.png", "images/F3765/5.png", "images/F3765/6.png"],
     colors: [
       { name: "Beige",  value: "#d8c7ae" },
       { name: "Taupe",  value: "#9a8f86" },
@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     code: "P-0409",
-    photos: ["images/14.jpg"],
+    photos: ["images/P-0409/1.jpg", "images/P-0409/2.jpg", "images/P-0409/3.jpg", "images/P-0409/4.jpg"],
     colors: [
       { name: "Café",  value: "#7a5a42" },
       { name: "Blanc", value: "#f3eeea" }
@@ -211,7 +211,7 @@ const PRODUCTS = [
   },
   {
     code: "TC2131",
-    photos: ["images/16.jpg"],
+    photos: ["images/TC2131/1.png", "images/TC2131/2.png", "images/TC2131/3.png", "images/TC2131/4.png", "images/TC2131/5.png"],
     colors: [
       { name: "Noir",    value: "#1c1c1c" },
       { name: "Abricot", value: "#e8c7a8" },
@@ -250,7 +250,7 @@ const PRODUCTS = [
   },
   {
     code: "F3776",
-    photos: ["images/19.jpg"],
+    photos: ["images/F3776/1.jpg", "images/F3776/2.jpg", "images/F3776/3.jpg", "images/F3776/4.jpg", "images/F3776/5.jpg"],
     colors: [
       { name: "Taupe",       value: "#9a8f86" },
       { name: "Blanc cassé", value: "#f1e9df" },
@@ -442,6 +442,8 @@ function buildProductCard(product, index) {
   const image = product.photos[0];
   const colorCount = product.colors.length;
   const colorLabel = colorCount > 1 ? `${colorCount} couleurs` : "1 couleur";
+  const sizes = Array.isArray(product.sizes) ? product.sizes : [];
+  const sizesLabel = sizes.length ? sizes.join(" · ") : "—";
 
   return `
     <article class="product-card">
@@ -465,6 +467,10 @@ function buildProductCard(product, index) {
         <div class="product-colors" aria-label="${escapeHtml(colorLabel)}">
           ${buildColorDots(product.colors)}
         </div>
+        <p class="product-sizes" aria-label="Tailles disponibles">
+          <span class="product-sizes-label">Tailles</span>
+          <span class="product-sizes-value">${escapeHtml(sizesLabel)}</span>
+        </p>
         <p class="product-price">${priceHtml ? escapeHtml(priceHtml) : ""}</p>
       </div>
     </article>
