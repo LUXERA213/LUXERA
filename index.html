@@ -1,401 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bella Moda</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxera</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #faf7f2; color: #2b2220; }
+  header { text-align: center; padding: 40px 20px 20px; }
+  header h1 { font-size: 3rem; letter-spacing: 8px; font-weight: normal; }
+  header p { color: #8a7a70; margin-top: 8px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; padding: 24px; max-width: 1300px; margin: auto; }
+  .carte { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .photo-principale { width: 100%; height: 380px; object-fit: cover; display: block; cursor: zoom-in; }
+  .miniatures { display: flex; gap: 6px; padding: 8px; overflow-x: auto; }
+  .miniatures img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; }
+  .miniatures img.actif { opacity: 1; border-color: #2b2220; }
+  .infos { padding: 14px 16px 18px; }
+  .infos h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 2px; }
+  .infos .ligne { margin-top: 8px; font-size: 0.9rem; color: #5a4a42; }
+  .puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .puce { background: #f1ebe3; border-radius: 20px; padding: 4px 10px; font-size: 0.82rem; }
+  .prix { margin-top: 10px; font-weight: bold; font-size: 1.05rem; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 10; cursor: zoom-out; }
+  #zoom img { max-width: 95%; max-height: 95%; }
+  footer { text-align: center; padding: 30px; color: #8a7a70; font-size: 0.85rem; }
+</style>
 </head>
 <body>
-  <div class="bandeau">Livraison dans les 58 wilayas – Paiement à la livraison</div>
 
-  <header>
-    <h1>Bella Moda</h1>
-    <div class="droite">
-      <a id="lien-tel" class="lien-service" href="#">Service client</a>
-      <button id="btn-panier" class="icone-panier">Panier <span id="compteur">0</span></button>
-    </div>
-  </header>
+<header>
+  <h1>LUXERA</h1>
+  <p>Collection prêt-à-porter</p>
+</header>
 
-  <section class="accroche">
-    <h2>La mode italienne pour la femme algérienne</h2>
-    <p>Marques italiennes, qualité garantie</p>
-  </section>
+<div class="grille" id="grille"></div>
 
-  <section class="garanties">
-    <div>✓ Livraison 58 wilayas</div>
-    <div>✓ Paiement à la livraison</div>
-    <div>✓ Qualité italienne</div>
-    <div>✓ Service client</div>
-  </section>
+<div id="zoom"><img id="zoom-img" alt=""></div>
 
-  <main>
-    <div id="liste-produits" class="grille"></div>
-  </main>
+<footer>© Luxera</footer>
 
-  <footer>
-    <h3>Service client</h3>
-    <p>Une question ? Une taille ? Écris-nous ou appelle-nous.</p>
-    <div class="contacts">
-      <a id="pied-appel" class="btn-contact" href="#">Appeler</a>
-      <a id="pied-wa" class="btn-contact vert" href="#" target="_blank">WhatsApp</a>
-    </div>
-    <p id="pied-num" class="num"></p>
-    <p class="copy">© Bella Moda</p>
-  </footer>
+<script>
+// ====== TES VÊTEMENTS ======
+// photos : liste de noms de fichiers dans le dossier photos. Tu peux en mettre autant que tu veux.
+// couleurs : couleur et quantité de la caisse.
+// tailles : celles écrites sur la photo, sinon S, M, L, XL.
+// prix : laisse vide pour l'instant, écris-le plus tard, par exemple "25 €".
+const vetements = [
+  { code: "HH008", photos: ["1.jpg"], tailles: "TU", couleurs: ["Noir 2", "Blanc 1", "Bleu 1", "Café 1"], prix: "" },
+  { code: "78257", photos: ["2.jpg"], tailles: "S, M, L, XL", couleurs: ["Rayé noir et camel", "Rayé noir et blanc", "Rose", "Vert", "Jaune", "Violet"], prix: "" },
+  { code: "K557", photos: ["3.jpg"], tailles: "S, M, L, XL", couleurs: ["Noir 3", "Abricot 1", "Café clair 1", "Blanc cassé 1"], prix: "" },
+  { code: "W8256", photos: ["4.jpg"], tailles: "S, M, L, XL", couleurs: ["Noir et blanc", "Rose", "Vert", "Beige", "Blanc", "Violet"], prix: "" },
+  { code: "F3762", photos: ["5.jpg"], tailles: "S, M, L, XL", couleurs: ["Beige", "Taupe", "Bordeaux", "Gris", "Noir"], prix: "" },
+  { code: "MS-03", photos: ["6.jpg", "7.jpg"], tailles: "TU", couleurs: ["Abricot 2", "Rouge 1", "Café 1", "Noir 1", "Blanc 1"], prix: "" },
+  { code: "OSM016", photos: ["8.jpg"], tailles: "S/M, L/XL", couleurs: ["Bordeaux", "Marron", "Camel", "Noir"], prix: "" },
+  { code: "F3761", photos: ["9.jpg"], tailles: "S, M, L, XL", couleurs: ["Taupe", "Beige", "Bordeaux", "Gris", "Noir"], prix: "" },
+  { code: "BR8045", photos: ["10.jpg"], tailles: "TU", couleurs: ["Noir 3", "Café 2", "Abricot 1", "Violet 1", "Vert 1"], prix: "" },
+  { code: "DM303", photos: ["11.jpg"], tailles: "M à 4XL", couleurs: ["Beige rosé", "Blanc cassé", "Kaki", "Marine", "Noir"], prix: "" },
+  { code: "QF9026", photos: ["12.jpg"], tailles: "TU", couleurs: ["Mélange : blanc, beige, noir"], prix: "" },
+  { code: "F3765", photos: ["13.jpg"], tailles: "S, M, L, XL", couleurs: ["Beige", "Taupe", "Marron", "Gris", "Noir"], prix: "" },
+  { code: "TC1930", photos: ["14.jpg"], tailles: "S, M, L, XL", couleurs: ["Noir 2", "Café 2", "Abricot 1"], prix: "" },
+  { code: "P-0409", photos: ["15.jpg"], tailles: "S, M, L, XL", couleurs: ["Café", "Blanc"], prix: "" },
+  { code: "Robe camel col montant", photos: ["16.jpg"], tailles: "S, M, L, XL", couleurs: ["Camel"], prix: "" },
+  { code: "TC2131", photos: ["17.jpg"], tailles: "S, M, L, XL", couleurs: ["Noir 2", "Abricot 1", "Café 1", "Violet 1"], prix: "" },
+  { code: "W8260", photos: ["18.jpg"], tailles: "S, M, L, XL", couleurs: ["Noir et blanc", "Rose", "Vert", "Beige", "Blanc", "Violet"], prix: "" },
+  { code: "F3775", photos: ["19.jpg"], tailles: "S, M, L, XL", couleurs: ["Beige", "Taupe", "Marron", "Gris", "Noir"], prix: "" },
+  { code: "F3776", photos: ["20.jpg"], tailles: "S, M, L, XL", couleurs: ["Taupe", "Blanc cassé", "Marron", "Gris", "Noir"], prix: "" }
+];
+// ====== FIN ======
 
-  <a id="flottant-wa" class="flottant" href="#" target="_blank">WhatsApp</a>
-  <div id="toast" class="toast"></div>
+const grille = document.getElementById("grille");
+const zoom = document.getElementById("zoom");
+const zoomImg = document.getElementById("zoom-img");
 
-  <!-- Page produit -->
-  <div id="fenetre-produit" class="fenetre cachee">
-    <div class="boite grande">
-      <button class="fermer" data-ferme="fenetre-produit">×</button>
-      <div class="detail">
-        <div class="zone-photo">
-          <img id="grande-photo" src="" alt="">
-          <p class="astuce">Clique sur la photo pour zoomer</p>
-          <div id="miniatures" class="miniatures"></div>
-        </div>
-        <div class="infos">
-          <p id="detail-marque" class="marque"></p>
-          <h2 id="detail-nom"></h2>
-          <p id="detail-prix" class="prix"></p>
-          <p class="etiquette">Choisis ta taille</p>
-          <div id="tailles" class="tailles"></div>
-          <button id="ajouter-panier" class="btn">Ajouter au panier</button>
-          <p class="etiquette">Pour commander, remplis le formulaire</p>
-          <p class="taille-choisie">Taille choisie : <strong id="taille-affichee">à choisir</strong></p>
-          <div id="form-produit"></div>
-          <div class="resume">
-            <p class="ligne"><span id="resume-article"></span><span id="resume-prix"></span></p>
-            <p class="ligne"><span>Taille</span><span id="resume-taille">à choisir</span></p>
-            <p class="ligne"><span>Livraison</span><span>confirmée par téléphone</span></p>
-            <p class="ligne gras"><span>Total</span><span id="resume-total"></span></p>
-          </div>
-          <div class="achat">
-            <div class="qte">
-              <button id="moins">−</button>
-              <span id="quantite">1</span>
-              <button id="plus">+</button>
-            </div>
-            <button id="acheter-maintenant" class="btn rouge">Acheter maintenant <span id="bouton-prix"></span></button>
-          </div>
-          <p class="cod">Paiement à la livraison</p>
-          <p id="erreur-produit" class="erreur"></p>
-        </div>
-      </div>
-    </div>
-  </div>
+vetements.forEach(v => {
+  const carte = document.createElement("div");
+  carte.className = "carte";
 
-  <!-- Zoom photo -->
-  <div id="zoom" class="fenetre cachee zoom">
-    <img id="photo-zoom" src="" alt="">
-  </div>
+  const principale = document.createElement("img");
+  principale.className = "photo-principale";
+  principale.src = "photos/" + v.photos[0];
+  principale.alt = v.code;
+  principale.onclick = () => { zoomImg.src = principale.src; zoom.style.display = "flex"; };
+  carte.appendChild(principale);
 
-  <!-- Panier -->
-  <div id="fenetre-panier" class="fenetre cachee">
-    <div class="boite">
-      <button class="fermer" data-ferme="fenetre-panier">×</button>
-      <h2>Mon panier</h2>
-      <div id="contenu-panier"></div>
-      <p class="total">Total : <span id="total">0</span> DA</p>
-      <div id="form-panier"></div>
-      <p id="erreur-panier" class="erreur"></p>
-      <button id="commander-panier" class="btn rouge">Commander</button>
-      <p class="cod">Paiement à la livraison</p>
-    </div>
-  </div>
-
-  <!-- Merci -->
-  <div id="fenetre-merci" class="fenetre cachee">
-    <div class="boite">
-      <button class="fermer" data-ferme="fenetre-merci">×</button>
-      <h2>Merci !</h2>
-      <p>Ta commande est bien reçue. On t'appelle bientôt pour confirmer la livraison.</p>
-      <button id="ok-merci" class="btn">OK</button>
-    </div>
-  </div>
-
-  <script src="produits.js"></script>
-  <script>
-    var WILAYAS = ["Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda", "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla", "Oran", "El Bayadh", "Illizi", "Bordj Bou Arréridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela", "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "Timimoun", "Bordj Badji Mokhtar", "Ouled Djellal", "Béni Abbès", "In Salah", "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa"];
-
-    var panier = JSON.parse(localStorage.getItem('panier') || '[]');
-    var client = JSON.parse(localStorage.getItem('client') || '{}');
-    var produitActuel = null;
-    var tailleChoisie = null;
-    var quantite = 1;
-
-    function $(id) { return document.getElementById(id); }
-    function ouvrir(id) { $(id).classList.remove('cachee'); }
-    function fermer(id) { $(id).classList.add('cachee'); }
-
-    function toast(texte) {
-      var e = $('toast');
-      e.textContent = texte;
-      e.classList.add('visible');
-      setTimeout(function () { e.classList.remove('visible'); }, 2200);
-    }
-
-    function bump() {
-      var c = $('compteur');
-      c.classList.remove('bump');
-      void c.offsetWidth;
-      c.classList.add('bump');
-    }
-
-    function sauver() {
-      localStorage.setItem('panier', JSON.stringify(panier));
-      $('compteur').textContent = panier.length;
-    }
-
-    /* Service client */
-    var lienWa = 'https://wa.me/' + WHATSAPP_SERVICE + '?text=' + encodeURIComponent('Bonjour Bella Moda, j\u0027ai une question.');
-    $('lien-tel').href = 'tel:' + TELEPHONE_SERVICE;
-    $('pied-appel').href = 'tel:' + TELEPHONE_SERVICE;
-    $('pied-wa').href = lienWa;
-    $('flottant-wa').href = lienWa;
-    $('pied-num').textContent = TELEPHONE_SERVICE;
-
-    /* Animation d'apparition des cartes */
-    var obs = null;
-    if ('IntersectionObserver' in window) {
-      obs = new IntersectionObserver(function (entrees) {
-        entrees.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-    }
-
-    window.addEventListener('scroll', function () {
-      document.querySelector('header').classList.toggle('compact', window.scrollY > 40);
-    });
-
-    function champs(p) {
-      var o = '<option value="">Wilaya</option>';
-      WILAYAS.forEach(function (w, i) {
-        o += '<option value="' + (i + 1) + ' - ' + w + '">' + (i + 1) + ' - ' + w + '</option>';
-      });
-      return '<input type="text" id="' + p + '-nom" placeholder="Nom complet">' +
-        '<input type="tel" id="' + p + '-tel" placeholder="Numéro de téléphone">' +
-        '<select id="' + p + '-wilaya">' + o + '</select>';
-    }
-
-    function remplirClient(p) {
-      $(p + '-nom').value = client.nom || '';
-      $(p + '-tel').value = client.telephone || '';
-      $(p + '-wilaya').value = client.wilaya || '';
-    }
-
-    function lireClient(p) {
-      return {
-        nom: $(p + '-nom').value.trim(),
-        telephone: $(p + '-tel').value.trim(),
-        wilaya: $(p + '-wilaya').value
+  if (v.photos.length > 1) {
+    const mini = document.createElement("div");
+    mini.className = "miniatures";
+    v.photos.forEach((p, i) => {
+      const m = document.createElement("img");
+      m.src = "photos/" + p;
+      if (i === 0) m.className = "actif";
+      m.onclick = () => {
+        principale.src = m.src;
+        mini.querySelectorAll("img").forEach(x => x.classList.remove("actif"));
+        m.classList.add("actif");
       };
-    }
-
-    function clientValide(c) {
-      return c.nom && c.telephone.length >= 9 && c.wilaya;
-    }
-
-    function envoyer(articles, c, erreurId, apres) {
-      var total = 0;
-      var lignes = articles.map(function (a) {
-        var s = a.prix * a.quantite;
-        total += s;
-        return '- ' + a.nom + ' (' + a.marque + ') | TAILLE : ' + a.taille + ' | x' + a.quantite + ' : ' + s + ' DA';
-      });
-      var message = lignes.join('\n') + '\nTotal : ' + total + ' DA\nPaiement à la livraison';
-      $(erreurId).textContent = 'Envoi en cours...';
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: CLE_COMMANDES,
-          subject: 'Nouvelle commande Bella Moda',
-          from_name: 'Bella Moda',
-          nom: c.nom,
-          telephone: c.telephone,
-          wilaya: c.wilaya,
-          commande: message
-        })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.success) {
-          client = c;
-          localStorage.setItem('client', JSON.stringify(c));
-          $(erreurId).textContent = '';
-          apres();
-          ouvrir('fenetre-merci');
-        } else {
-          $(erreurId).textContent = 'Envoi impossible, réessaie.';
-        }
-      }).catch(function () {
-        $(erreurId).textContent = 'Problème de connexion, réessaie.';
-      });
-    }
-
-    function afficherProduits() {
-      var zone = $('liste-produits');
-      zone.innerHTML = '';
-      produits.forEach(function (p, i) {
-        var carte = document.createElement('div');
-        carte.className = 'carte apparait';
-        var ancien = '';
-        var badge = '';
-        if (p.ancienPrix) {
-          ancien = '<span class="ancien">' + p.ancienPrix + ' DA</span>';
-          badge = '<span class="badge">-' + Math.round((1 - p.prix / p.ancienPrix) * 100) + '%</span>';
-        }
-        carte.innerHTML =
-          '<div class="cadre">' + badge +
-          '<img loading="lazy" src="' + p.photos[0] + '" alt="' + p.nom + '" onload="this.classList.add(\'charge\')" onerror="this.classList.add(\'charge\')"></div>' +
-          '<p class="marque">' + p.marque + '</p>' +
-          '<h3>' + p.nom + '</h3>' +
-          '<p class="prix">' + ancien + p.prix + ' DA</p>';
-        carte.onclick = function () { ouvrirProduit(i); };
-        zone.appendChild(carte);
-        if (obs) { obs.observe(carte); } else { carte.classList.add('visible'); }
-      });
-    }
-
-    function afficherPhoto(src) {
-      $('grande-photo').src = src;
-      $('photo-zoom').src = src;
-    }
-
-    function majResume() {
-      var tot = produitActuel.prix * quantite;
-      $('quantite').textContent = quantite;
-      $('resume-article').textContent = produitActuel.nom + ' x' + quantite;
-      $('resume-prix').textContent = tot + ' DA';
-      $('resume-total').textContent = tot + ' DA';
-      $('bouton-prix').textContent = tot + ' DA';
-    }
-
-    function ouvrirProduit(i) {
-      produitActuel = produits[i];
-      tailleChoisie = null;
-      quantite = 1;
-      $('taille-affichee').textContent = 'à choisir';
-      $('resume-taille').textContent = 'à choisir';
-      $('erreur-produit').textContent = '';
-      $('detail-marque').textContent = produitActuel.marque;
-      $('detail-nom').textContent = produitActuel.nom;
-      $('detail-prix').textContent = produitActuel.prix + ' DA';
-      afficherPhoto(produitActuel.photos[0]);
-
-      var mini = $('miniatures');
-      mini.innerHTML = '';
-      produitActuel.photos.forEach(function (src) {
-        var m = document.createElement('img');
-        m.src = src;
-        m.onclick = function () { afficherPhoto(src); };
-        mini.appendChild(m);
-      });
-
-      var zt = $('tailles');
-      zt.innerHTML = '';
-      produitActuel.tailles.forEach(function (t) {
-        var b = document.createElement('button');
-        b.className = 'taille';
-        b.textContent = t;
-        b.onclick = function () {
-          tailleChoisie = t;
-          document.querySelectorAll('.taille').forEach(function (x) { x.classList.remove('actif'); });
-          b.classList.add('actif');
-          $('taille-affichee').textContent = t;
-          $('resume-taille').textContent = t;
-          $('erreur-produit').textContent = '';
-        };
-        zt.appendChild(b);
-      });
-      majResume();
-      ouvrir('fenetre-produit');
-    }
-
-    $('moins').onclick = function () { if (quantite > 1) { quantite--; majResume(); } };
-    $('plus').onclick = function () { quantite++; majResume(); };
-
-    $('grande-photo').onclick = function () { ouvrir('zoom'); };
-    $('zoom').onclick = function () { fermer('zoom'); };
-
-    $('ajouter-panier').onclick = function () {
-      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
-      for (var k = 0; k < quantite; k++) {
-        panier.push({ nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: 1 });
-      }
-      sauver();
-      bump();
-      fermer('fenetre-produit');
-      toast('Ajouté au panier');
-    };
-
-    $('acheter-maintenant').onclick = function () {
-      if (!tailleChoisie) { $('erreur-produit').textContent = 'Choisis une taille.'; return; }
-      var c = lireClient('p');
-      if (!clientValide(c)) { $('erreur-produit').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
-      var article = { nom: produitActuel.nom, marque: produitActuel.marque, prix: produitActuel.prix, taille: tailleChoisie, quantite: quantite };
-      envoyer([article], c, 'erreur-produit', function () { fermer('fenetre-produit'); });
-    };
-
-    function afficherPanier() {
-      var zone = $('contenu-panier');
-      zone.innerHTML = '';
-      var total = 0;
-      if (panier.length === 0) {
-        zone.innerHTML = '<p class="petit">Ton panier est vide.</p>';
-      }
-      panier.forEach(function (a, i) {
-        total += a.prix * a.quantite;
-        var ligne = document.createElement('div');
-        ligne.className = 'ligne';
-        ligne.innerHTML =
-          '<span>' + a.nom + ' (taille ' + a.taille + ')</span>' +
-          '<span>' + a.prix + ' DA <button class="retirer" data-i="' + i + '">×</button></span>';
-        zone.appendChild(ligne);
-      });
-      $('total').textContent = total;
-      zone.querySelectorAll('.retirer').forEach(function (b) {
-        b.onclick = function () {
-          panier.splice(parseInt(b.dataset.i), 1);
-          sauver();
-          afficherPanier();
-        };
-      });
-      $('erreur-panier').textContent = '';
-      ouvrir('fenetre-panier');
-    }
-
-    $('btn-panier').onclick = afficherPanier;
-
-    $('commander-panier').onclick = function () {
-      if (panier.length === 0) { $('erreur-panier').textContent = 'Ton panier est vide.'; return; }
-      var c = lireClient('c');
-      if (!clientValide(c)) { $('erreur-panier').textContent = 'Remplis ton nom, ton téléphone et ta wilaya.'; return; }
-      envoyer(panier, c, 'erreur-panier', function () {
-        panier = [];
-        sauver();
-        fermer('fenetre-panier');
-      });
-    };
-
-    $('ok-merci').onclick = function () { fermer('fenetre-merci'); };
-
-    document.querySelectorAll('.fermer').forEach(function (b) {
-      b.onclick = function () { fermer(b.dataset.ferme); };
+      mini.appendChild(m);
     });
+    carte.appendChild(mini);
+  }
 
-    $('form-produit').innerHTML = champs('p');
-    $('form-panier').innerHTML = champs('c');
-    remplirClient('p');
-    remplirClient('c');
-    sauver();
-    afficherProduits();
-  </script>
+  const infos = document.createElement("div");
+  infos.className = "infos";
+  infos.innerHTML =
+    "<h2>" + v.code + "</h2>" +
+    '<div class="ligne">Tailles : ' + v.tailles + "</div>" +
+    '<div class="puces">' + v.couleurs.map(c => '<span class="puce">' + c + "</span>").join("") + "</div>" +
+    (v.prix ? '<div class="prix">' + v.prix + "</div>" : "");
+  carte.appendChild(infos);
+
+  grille.appendChild(carte);
+});
+
+zoom.onclick = () => { zoom.style.display = "none"; };
+</script>
 </body>
 </html>
