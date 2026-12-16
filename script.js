@@ -1,3 +1,30 @@
+/**
+ * =========================================================
+ * LUXERA — SCRIPT
+ * Boutique femme / commande par Web3Forms
+ * =========================================================
+ * Pour modifier la boutique, touchez surtout la section
+ * "PRODUITS" juste en dessous.
+ * =========================================================
+ */
+
+/* ---------------------------------------------------------
+   RÉGLAGES
+   --------------------------------------------------------- */
+const WEB3FORMS_ACCESS_KEY = "f3287688-963c-47af-bd74-fd052d7ed028";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const SHOP_PHONE = "0780248016";
+const SHOP_PHONE_TEL = "tel:0780248016";
+const SHOP_WHATSAPP = "https://wa.me/213780248016";
+
+/* ---------------------------------------------------------
+   PRODUITS
+   - code   : le nom / code affiché
+   - photos : liste des images dans le dossier images/
+   - colors : liste des couleurs (nom + valeur CSS)
+   - sizes  : tailles disponibles pour CE vêtement
+   - price  : prix en DA (laisser "" pour ne rien afficher)
+   --------------------------------------------------------- */
 const PRODUCTS = [
   {
     code: "HH008",
