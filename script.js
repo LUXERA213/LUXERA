@@ -28,7 +28,7 @@ const SHOP_WHATSAPP = "https://wa.me/213780248016";
 const PRODUCTS = [
   {
     code: "HH008",
-    photos: ["images/HH008/1.png", "images/HH008/2.png", "images/HH008/3.png", "images/HH008/4.png", "images/HH008/5.png"],
+    photos: ["1-1.PNG", "1-2.PNG", "1-3.PNG", "1-4.PNG", "1-5.PNG"],
     colors: [
       { name: "Noir",  value: "#1c1c1c" },
       { name: "Blanc", value: "#f3eeea" },
@@ -54,7 +54,7 @@ const PRODUCTS = [
   },
   {
     code: "K557",
-    photos: ["images/K557/1.jpg", "images/K557/2.jpg", "images/K557/3.jpg", "images/K557/4.jpg", "images/K557/5.jpg"],
+    photos: ["3-1.JPG", "3-2.JPG", "3-3.JPG", "3-4.JPG", "3-5.JPG"],
     colors: [
       { name: "Noir",        value: "#1c1c1c" },
       { name: "Abricot",     value: "#e8c7a8" },
@@ -66,7 +66,7 @@ const PRODUCTS = [
   },
   {
     code: "W8256",
-    photos: ["images/W8256/1.jpg", "images/W8256/2.jpg", "images/W8256/3.jpg", "images/W8256/4.jpg", "images/W8256/5.jpg"],
+    photos: ["4-1.JPG", "4-2.JPG", "4-3.JPG", "4-4.JPG", "4-5.JPG"],
     colors: [
       { name: "Noir et blanc", value: "linear-gradient(135deg, #1f1f1f 0 50%, #f3eeea 50% 100%)" },
       { name: "Rose",          value: "#d8a7b6" },
@@ -93,7 +93,7 @@ const PRODUCTS = [
   },
   {
     code: "MS-03",
-    photos: ["images/MS-03/1.jpg", "images/MS-03/2.jpg", "images/MS-03/3.jpg", "images/MS-03/4.jpg", "images/MS-03/5.jpg", "images/MS-03/6.jpg", "images/MS-03/7.jpg"],
+    photos: ["6-1.JPG", "6-2.JPG", "6-3.JPG", "6-4.JPG", "6-5.JPG", "6-6.JPG", "6-7.JPG"],
     colors: [
       { name: "Abricot", value: "#e8c7a8" },
       { name: "Rouge",   value: "#c44747" },
@@ -106,7 +106,7 @@ const PRODUCTS = [
   },
   {
     code: "OSM016",
-    photos: ["images/OSM016/1.jpg", "images/OSM016/2.jpg", "images/OSM016/3.jpg", "images/OSM016/4.jpg", "images/OSM016/5.jpg"],
+    photos: ["7-1.JPG", "7-2.JPG", "7-3.JPG", "7-4.JPG", "7-5.JPG"],
     colors: [
       { name: "Bordeaux", value: "#6f2f3a" },
       { name: "Marron",   value: "#6b4a36" },
@@ -157,7 +157,7 @@ const PRODUCTS = [
   },
   {
     code: "QF9026",
-    photos: ["images/QF9026/1.jpg", "images/QF9026/2.jpg", "images/QF9026/3.jpg"],
+    photos: ["11-1.JPG", "11-2.JPG", "11-3.JPG"],
     colors: [
       { name: "Blanc", value: "#f3eeea" },
       { name: "Beige", value: "#d8c7ae" },
@@ -168,7 +168,7 @@ const PRODUCTS = [
   },
   {
     code: "F3765",
-    photos: ["images/F3765/1.png", "images/F3765/2.png", "images/F3765/3.png", "images/F3765/4.png", "images/F3765/5.png", "images/F3765/6.png"],
+    photos: ["12-1.PNG", "12-2.PNG", "12-3.PNG", "12-4.PNG", "12-5.PNG", "12-6.PNG"],
     colors: [
       { name: "Beige",  value: "#d8c7ae" },
       { name: "Taupe",  value: "#9a8f86" },
@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     code: "P-0409",
-    photos: ["images/P-0409/1.jpg", "images/P-0409/2.jpg", "images/P-0409/3.jpg", "images/P-0409/4.jpg"],
+    photos: ["14-1.JPG", "14-2.JPG", "14-3.JPG", "14-4.JPG"],
     colors: [
       { name: "Café",  value: "#7a5a42" },
       { name: "Blanc", value: "#f3eeea" }
@@ -211,7 +211,7 @@ const PRODUCTS = [
   },
   {
     code: "TC2131",
-    photos: ["images/TC2131/1.png", "images/TC2131/2.png", "images/TC2131/3.png", "images/TC2131/4.png", "images/TC2131/5.png"],
+    photos: ["16-1.PNG", "16-2.PNG", "16-3.PNG", "16-4.PNG", "16-5.PNG"],
     colors: [
       { name: "Noir",    value: "#1c1c1c" },
       { name: "Abricot", value: "#e8c7a8" },
@@ -250,7 +250,7 @@ const PRODUCTS = [
   },
   {
     code: "F3776",
-    photos: ["images/F3776/1.jpg", "images/F3776/2.jpg", "images/F3776/3.jpg", "images/F3776/4.jpg", "images/F3776/5.jpg"],
+    photos: ["19-1.JPG", "19-2.JPG", "19-3.JPG", "19-4.JPG", "19-5.JPG"],
     colors: [
       { name: "Taupe",       value: "#9a8f86" },
       { name: "Blanc cassé", value: "#f1e9df" },
