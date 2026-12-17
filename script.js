@@ -28,7 +28,7 @@ const SHOP_WHATSAPP = "https://wa.me/213780248016";
 const PRODUCTS = [
   {
     code: "HH008",
-    photos: ["images/HH008/1-1.PNG", "images/HH008/1-2.PNG", "images/HH008/1-3.PNG", "images/HH008/1-4.PNG", "images/HH008/1-5.PNG"],
+    photos: ["images/1-1.PNG", "images/1-2.PNG", "images/1-3.PNG", "images/1-4.PNG", "images/1-5.PNG"],
     colors: [
       { name: "Noir",  value: "#1c1c1c" },
       { name: "Blanc", value: "#f3eeea" },
@@ -40,7 +40,7 @@ const PRODUCTS = [
   },
   {
     code: "K557",
-    photos: ["images/K557/3-1.jpg", "images/K557/3-2.jpg", "images/K557/3-3.jpg", "images/K557/3-4.jpg", "images/K557/3-5.jpg"],
+    photos: ["images/3-1.jpg", "images/3-2.jpg", "images/3-3.jpg", "images/3-4.jpg", "images/3-5.jpg"],
     colors: [
       { name: "Noir",        value: "#1c1c1c" },
       { name: "Abricot",     value: "#e8c7a8" },
@@ -52,7 +52,7 @@ const PRODUCTS = [
   },
   {
     code: "W8256",
-    photos: ["images/W8256/4-1.jpg", "images/W8256/4-2.jpg", "images/W8256/4-3.jpg", "images/W8256/4-4.jpg", "images/W8256/4-5.jpg"],
+    photos: ["images/4-1.jpg", "images/4-2.jpg", "images/4-3.jpg", "images/4-4.jpg", "images/4-5.jpg"],
     colors: [
       { name: "Noir et blanc", value: "linear-gradient(135deg, #1f1f1f 0 50%, #f3eeea 50% 100%)" },
       { name: "Rose",          value: "#d8a7b6" },
@@ -66,7 +66,7 @@ const PRODUCTS = [
   },
   {
     code: "MS-03",
-    photos: ["images/MS-03/6-1.jpg", "images/MS-03/6-2.jpg", "images/MS-03/6-3.jpg", "images/MS-03/6-4.jpg", "images/MS-03/6-5.jpg", "images/MS-03/6-6.jpg", "images/MS-03/6-7.jpg"],
+    photos: ["images/6-1.jpg", "images/6-2.jpg", "images/6-3.jpg", "images/6-4.jpg", "images/6-5.jpg", "images/6-6.jpg", "images/6-7.jpg"],
     colors: [
       { name: "Abricot", value: "#e8c7a8" },
       { name: "Rouge",   value: "#c44747" },
@@ -79,7 +79,7 @@ const PRODUCTS = [
   },
   {
     code: "OSM016",
-    photos: ["images/OSM016/7-1.jpg", "images/OSM016/7-2.jpg", "images/OSM016/7-3.jpg", "images/OSM016/7-4.jpg", "images/OSM016/7-5.jpg"],
+    photos: ["images/7-1.jpg", "images/7-2.jpg", "images/7-3.jpg", "images/7-4.jpg", "images/7-5.jpg"],
     colors: [
       { name: "Bordeaux", value: "#6f2f3a" },
       { name: "Marron",   value: "#6b4a36" },
@@ -91,7 +91,7 @@ const PRODUCTS = [
   },
   {
     code: "QF9026",
-    photos: ["images/QF9026/11-1.jpg", "images/QF9026/11-2.jpg", "images/QF9026/11-3.jpg"],
+    photos: ["images/11-1.jpg", "images/11-2.jpg", "images/11-3.jpg"],
     colors: [
       { name: "Blanc", value: "#f3eeea" },
       { name: "Beige", value: "#d8c7ae" },
@@ -102,7 +102,7 @@ const PRODUCTS = [
   },
   {
     code: "F3765",
-    photos: ["images/F3765/12-1.jpg", "images/F3765/12-2.jpg", "images/F3765/12-3.jpg", "images/F3765/12-4.jpg", "images/F3765/12-5.jpg", "images/F3765/12-6.jpg"],
+    photos: ["images/12-1.jpg", "images/12-2.jpg", "images/12-3.jpg", "images/12-4.jpg", "images/12-5.jpg", "images/12-6.jpg"],
     colors: [
       { name: "Beige",  value: "#d8c7ae" },
       { name: "Taupe",  value: "#9a8f86" },
@@ -126,7 +126,7 @@ const PRODUCTS = [
   },
   {
     code: "P-0409",
-    photos: ["images/P-0409/14-1.jpg", "images/P-0409/14-2.jpg", "images/P-0409/14-3.jpg", "images/P-0409/14-4.jpg"],
+    photos: ["images/14-1.jpg", "images/14-2.jpg", "images/14-3.jpg", "images/14-4.jpg"],
     colors: [
       { name: "Café",  value: "#7a5a42" },
       { name: "Blanc", value: "#f3eeea" }
@@ -145,7 +145,7 @@ const PRODUCTS = [
   },
   {
     code: "TC2131",
-    photos: ["images/TC2131/16-1.jpg", "images/TC2131/16-2.jpg", "images/TC2131/16-3.jpg", "images/TC2131/16-4.jpg", "images/TC2131/16-5.jpg"],
+    photos: ["images/16-1.jpg", "images/16-2.jpg", "images/16-3.jpg", "images/16-4.jpg", "images/16-5.jpg"],
     colors: [
       { name: "Noir",    value: "#1c1c1c" },
       { name: "Abricot", value: "#e8c7a8" },
@@ -157,7 +157,7 @@ const PRODUCTS = [
   },
   {
     code: "F3776",
-    photos: ["images/F3776/19-1.jpg", "images/F3776/19-2.jpg", "images/F3776/19-3.jpg", "images/F3776/19-4.jpg", "images/F3776/19-5.jpg"],
+    photos: ["images/19-1.jpg", "images/19-2.jpg", "images/19-3.jpg", "images/19-4.jpg", "images/19-5.jpg"],
     colors: [
       { name: "Taupe",       value: "#9a8f86" },
       { name: "Blanc cassé", value: "#f1e9df" },
@@ -169,7 +169,6 @@ const PRODUCTS = [
     price: ""
   }
 ];
-
 /* ---------------------------------------------------------
    WILAYAS D'ALGÉRIE (69)
    --------------------------------------------------------- */
