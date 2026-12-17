@@ -39,20 +39,6 @@ const PRODUCTS = [
     price: ""
   },
   {
-    code: "78257",
-    photos: ["images/2.jpg"],
-    colors: [
-      { name: "Rayé noir et camel", value: "repeating-linear-gradient(135deg, #2b2b2b 0 7px, #c59a72 7px 14px)" },
-      { name: "Rayé noir et blanc", value: "repeating-linear-gradient(135deg, #222222 0 7px, #f3eeea 7px 14px)" },
-      { name: "Rose",   value: "#d8a7b6" },
-      { name: "Vert",   value: "#7e9a7a" },
-      { name: "Jaune",  value: "#e2c96a" },
-      { name: "Violet", value: "#8a6a93" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
-  {
     code: "K557",
     photos: ["images/K557/3-1.jpg", "images/K557/3-2.jpg", "images/K557/3-3.jpg", "images/K557/3-4.jpg", "images/K557/3-5.jpg"],
     colors: [
@@ -74,19 +60,6 @@ const PRODUCTS = [
       { name: "Beige",         value: "#d8c7ae" },
       { name: "Blanc",         value: "#f3eeea" },
       { name: "Violet",        value: "#8a6a93" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
-  {
-    code: "F3762",
-    photos: ["images/5.jpg"],
-    colors: [
-      { name: "Beige",    value: "#d8c7ae" },
-      { name: "Taupe",    value: "#9a8f86" },
-      { name: "Bordeaux", value: "#6f2f3a" },
-      { name: "Gris",     value: "#9a9a9a" },
-      { name: "Noir",     value: "#1c1c1c" }
     ],
     sizes: ["S", "M", "L", "XL"],
     price: ""
@@ -114,45 +87,6 @@ const PRODUCTS = [
       { name: "Noir",     value: "#1c1c1c" }
     ],
     sizes: ["S/M", "L/XL"],
-    price: ""
-  },
-  {
-    code: "F3761",
-    photos: ["images/8.jpg"],
-    colors: [
-      { name: "Taupe",    value: "#9a8f86" },
-      { name: "Beige",    value: "#d8c7ae" },
-      { name: "Bordeaux", value: "#6f2f3a" },
-      { name: "Gris",     value: "#9a9a9a" },
-      { name: "Noir",     value: "#1c1c1c" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
-  {
-    code: "BR8045",
-    photos: ["images/9.jpg"],
-    colors: [
-      { name: "Noir",    value: "#1c1c1c" },
-      { name: "Café",    value: "#7a5a42" },
-      { name: "Abricot", value: "#e8c7a8" },
-      { name: "Violet",  value: "#8a6a93" },
-      { name: "Vert",    value: "#7e9a7a" }
-    ],
-    sizes: ["Taille unique"],
-    price: ""
-  },
-  {
-    code: "DM303",
-    photos: ["images/10.jpg"],
-    colors: [
-      { name: "Beige rosé",  value: "#dcbfb2" },
-      { name: "Blanc cassé", value: "#f1e9df" },
-      { name: "Kaki",        value: "#8a8a6a" },
-      { name: "Marine",      value: "#2f415f" },
-      { name: "Noir",        value: "#1c1c1c" }
-    ],
-    sizes: ["M", "L", "XL", "2XL", "3XL", "4XL"],
     price: ""
   },
   {
@@ -217,33 +151,6 @@ const PRODUCTS = [
       { name: "Abricot", value: "#e8c7a8" },
       { name: "Café",    value: "#7a5a42" },
       { name: "Violet",  value: "#8a6a93" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
-  {
-    code: "W8260",
-    photos: ["images/17.jpg"],
-    colors: [
-      { name: "Noir et blanc", value: "linear-gradient(135deg, #1f1f1f 0 50%, #f3eeea 50% 100%)" },
-      { name: "Rose",          value: "#d8a7b6" },
-      { name: "Vert",          value: "#7e9a7a" },
-      { name: "Beige",         value: "#d8c7ae" },
-      { name: "Blanc",         value: "#f3eeea" },
-      { name: "Violet",        value: "#8a6a93" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
-  {
-    code: "F3775",
-    photos: ["images/18.jpg"],
-    colors: [
-      { name: "Beige",  value: "#d8c7ae" },
-      { name: "Taupe",  value: "#9a8f86" },
-      { name: "Marron", value: "#6b4a36" },
-      { name: "Gris",   value: "#9a9a9a" },
-      { name: "Noir",   value: "#1c1c1c" }
     ],
     sizes: ["S", "M", "L", "XL"],
     price: ""
