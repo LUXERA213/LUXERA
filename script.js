@@ -87,7 +87,7 @@ const PRODUCTS = [
       { name: "Noir",     value: "#1c1c1c" }
     ],
     sizes: ["S/M", "L/XL"],
-    price: ""
+    price: "7500"
   },
   {
     code: "QF9026",
