@@ -36,7 +36,7 @@ const PRODUCTS = [
       { name: "Café",  value: "#7a5a42" }
     ],
     sizes: ["Taille unique"],
-    price: ""
+    price: "7500"
   },
   {
     code: "K557",
@@ -48,7 +48,7 @@ const PRODUCTS = [
       { name: "Blanc cassé", value: "#f1e9df" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "7500"
   },
   {
     code: "W8256",
@@ -62,7 +62,7 @@ const PRODUCTS = [
       { name: "Violet",        value: "#8a6a93" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "2500"
   },
   {
     code: "MS-03",
@@ -75,7 +75,7 @@ const PRODUCTS = [
       { name: "Blanc",   value: "#f3eeea" }
     ],
     sizes: ["Taille unique"],
-    price: ""
+    price: "8000"
   },
   {
     code: "OSM016",
@@ -98,7 +98,7 @@ const PRODUCTS = [
       { name: "Noir",  value: "#1c1c1c" }
     ],
     sizes: ["Taille unique"],
-    price: ""
+    price: "5000"
   },
   {
     code: "F3765",
@@ -111,7 +111,7 @@ const PRODUCTS = [
       { name: "Noir",   value: "#1c1c1c" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "6500"
   },
   {
     code: "TC1930",
@@ -132,7 +132,7 @@ const PRODUCTS = [
       { name: "Blanc", value: "#f3eeea" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "8000"
   },
   {
     code: "Robe camel col montant",
@@ -153,7 +153,7 @@ const PRODUCTS = [
       { name: "Violet",  value: "#8a6a93" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "6500"
   },
   {
     code: "F3776",
@@ -166,7 +166,7 @@ const PRODUCTS = [
       { name: "Noir",        value: "#1c1c1c" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: ""
+    price: "6500"
   }
 ];
 /* ---------------------------------------------------------
