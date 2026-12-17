@@ -126,7 +126,7 @@ const PRODUCTS = [
   },
   {
     code: "P-0409",
-    photos: ["images/P-0409/14-1.JPG", "images/P-0409/14-2.jpg", "images/P-0409/14-3.jpg", "images/P-0409/14-4.jpg"],
+    photos: ["images/P-0409/14-1.jpg", "images/P-0409/14-2.jpg", "images/P-0409/14-3.jpg", "images/P-0409/14-4.jpg"],
     colors: [
       { name: "Café",  value: "#7a5a42" },
       { name: "Blanc", value: "#f3eeea" }
