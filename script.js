@@ -113,17 +113,7 @@ const PRODUCTS = [
     sizes: ["S", "M", "L", "XL"],
     price: "6500"
   },
-  {
-    code: "TC1930",
-    photos: ["images/13.jpg"],
-    colors: [
-      { name: "Noir",    value: "#1c1c1c" },
-      { name: "Café",    value: "#7a5a42" },
-      { name: "Abricot", value: "#e8c7a8" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
+ 
   {
     code: "P-0409",
     photos: ["images/14-1.jpg", "images/14-2.jpg", "images/14-3.jpg", "images/14-4.jpg"],
@@ -134,15 +124,7 @@ const PRODUCTS = [
     sizes: ["S", "M", "L", "XL"],
     price: "8000"
   },
-  {
-    code: "Robe camel col montant",
-    photos: ["images/15.jpg"],
-    colors: [
-      { name: "Camel", value: "#c79a67" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: ""
-  },
+  
   {
     code: "TC2131",
     photos: ["images/16-1.jpg", "images/16-2.jpg", "images/16-3.jpg", "images/16-4.jpg", "images/16-5.jpg"],
