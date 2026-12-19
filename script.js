@@ -40,7 +40,7 @@ const PRODUCTS = [
   },
   {
     code: "K557",
-    photos: ["images/3-1.jpg", "images/3-2.jpg", "images/3-3.jpg", "images/3-4.jpg", "images/3-5.jpg"],
+    photos: ["images/3-2.jpg", "images/3-3.jpg", "images/3-4.jpg", "images/3-5.jpg"],
     colors: [
       { name: "Noir",        value: "#1c1c1c" },
       { name: "Abricot",     value: "#e8c7a8" },
@@ -149,6 +149,17 @@ const PRODUCTS = [
     ],
     sizes: ["S", "M", "L", "XL"],
     price: "6500"
+  }
+  {
+    code: "VVeste Hussard",
+    photos: ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg", "images/20-4.jpg"],
+    colors: [
+      { name: "Marron foncé", value: "#3b2a22" },
+      { name: "Bordeaux",     value: "#4a2a33" },
+      { name: "Noir",         value: "#1c1c1c" }
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    price: "9000"
   }
 ];
 /* ---------------------------------------------------------
