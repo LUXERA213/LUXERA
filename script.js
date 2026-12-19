@@ -151,15 +151,17 @@ const PRODUCTS = [
     price: "6500"
   }
   {
-    code: "VVeste Hussard",
-    photos: ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg", "images/20-4.jpg"],
+    code: "F3776",
+    photos: ["images/19-1.jpg", "images/19-2.jpg", "images/19-3.jpg", "images/19-4.jpg", "images/19-5.jpg"],
     colors: [
-      { name: "Marron foncé", value: "#3b2a22" },
-      { name: "Bordeaux",     value: "#4a2a33" },
-      { name: "Noir",         value: "#1c1c1c" }
+      { name: "Taupe",       value: "#9a8f86" },
+      { name: "Blanc cassé", value: "#f1e9df" },
+      { name: "Marron",      value: "#6b4a36" },
+      { name: "Gris",        value: "#9a9a9a" },
+      { name: "Noir",        value: "#1c1c1c" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: "9000"
+    price: "6500"
   }
 ];
 /* ---------------------------------------------------------
