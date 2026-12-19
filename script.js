@@ -140,17 +140,8 @@ const PRODUCTS = [
     price: "6500"
   },
   {
-    code: "VESTE-01",
-    photos: ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg"],
-    colors: [
-      { name: "Marron", value: "#6b4a36" }
-    ],
-    sizes: ["S", "M", "L", "XL"],
-    price: "8500"
-  },
-  {
     code: "Veste Hussard",
-    photos: ["images/22-1.PNG", "images/22-2.jpg", "images/22-3.jpg"],
+    photos: ["images/20-1.PNG", "images/20-2.jpg", "images/20-3.jpg", "images/20-4.jpg"],
     colors: [
       { name: "Marron foncé", value: "#3b2a22" },
       { name: "Bordeaux",     value: "#4a2a33" },
