@@ -3,9 +3,6 @@
  * LUXERA — SCRIPT
  * Boutique femme / commande par Web3Forms
  * =========================================================
- * Pour modifier la boutique, touchez surtout la section
- * "PRODUITS" juste en dessous.
- * =========================================================
  */
 
 /* ---------------------------------------------------------
@@ -19,11 +16,6 @@ const SHOP_WHATSAPP = "https://wa.me/213780248016";
 
 /* ---------------------------------------------------------
    PRODUITS
-   - code   : le nom / code affiché
-   - photos : liste des images dans le dossier images/
-   - colors : liste des couleurs (nom + valeur CSS)
-   - sizes  : tailles disponibles pour CE vêtement
-   - price  : prix en DA (laisser "" pour ne rien afficher)
    --------------------------------------------------------- */
 const PRODUCTS = [
   {
@@ -69,7 +61,6 @@ const PRODUCTS = [
     photos: ["images/6-1.jpg", "images/6-2.jpg", "images/6-3.jpg", "images/6-4.jpg", "images/6-5.jpg", "images/6-6.jpg", "images/6-7.jpg"],
     colors: [
       { name: "Abricot", value: "#e8c7a8" },
-      { name: "Rouge",   value: "#c44747" },
       { name: "Café",    value: "#7a5a42" },
       { name: "Noir",    value: "#1c1c1c" },
       { name: "Blanc",   value: "#f3eeea" }
@@ -113,7 +104,6 @@ const PRODUCTS = [
     sizes: ["S", "M", "L", "XL"],
     price: "6500"
   },
- 
   {
     code: "P-0409",
     photos: ["images/14-1.jpg", "images/14-2.jpg", "images/14-3.jpg", "images/14-4.jpg"],
@@ -124,7 +114,6 @@ const PRODUCTS = [
     sizes: ["S", "M", "L", "XL"],
     price: "8000"
   },
-  
   {
     code: "TC2131",
     photos: ["images/16-1.jpg", "images/16-2.jpg", "images/16-3.jpg", "images/16-4.jpg", "images/16-5.jpg"],
@@ -149,19 +138,26 @@ const PRODUCTS = [
     ],
     sizes: ["S", "M", "L", "XL"],
     price: "6500"
-  }
+  },
   {
-    code: "F3776",
-    photos: ["images/19-1.jpg", "images/19-2.jpg", "images/19-3.jpg", "images/19-4.jpg", "images/19-5.jpg"],
+    code: "VESTE-01",
+    photos: ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg"],
     colors: [
-      { name: "Taupe",       value: "#9a8f86" },
-      { name: "Blanc cassé", value: "#f1e9df" },
-      { name: "Marron",      value: "#6b4a36" },
-      { name: "Gris",        value: "#9a9a9a" },
-      { name: "Noir",        value: "#1c1c1c" }
+      { name: "Marron", value: "#6b4a36" }
     ],
     sizes: ["S", "M", "L", "XL"],
-    price: "6500"
+    price: "8500"
+  },
+  {
+    code: "Veste Hussard",
+    photos: ["images/22-1.PNG", "images/22-2.jpg", "images/22-3.jpg"],
+    colors: [
+      { name: "Marron foncé", value: "#3b2a22" },
+      { name: "Bordeaux",     value: "#4a2a33" },
+      { name: "Noir",         value: "#1c1c1c" }
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    price: "9500"
   }
 ];
 /* ---------------------------------------------------------
